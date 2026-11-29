@@ -230,7 +230,7 @@ pub const LEGACY: &[Entry] = &[
   int_row!("notch_round", notch_round, Island, 0, 100, "50"),
   bool_row!("autostart", autostart, General, "false"),
   int_row!("dock_size", dock_size, Dock, 32, 72, "48"),
-  int_row!("dock_gap", dock_gap, Dock, 0, 24, "14"),
+  int_row!("dock_gap", dock_gap, Dock, 0, 48, "14"),
   int_row!("dock_zoom", dock_zoom, Dock, 100, 250, "200"),
   int_row!("dock_margin", dock_margin, Dock, 0, 60, "8"),
   bool_row!("anim", anim, General, "true"),

@@ -1,281 +1,22 @@
+mod item;
+mod render;
+mod window;
+
+pub use item::Item;
+pub use render::{Card, LIVE, Live, MENU_CLOSE, MENU_PICK, T_HIDE, TARGET, rounded, row_at, set_hover, tint};
+pub use window::proc;
+
 use crate::popup::Popup;
 use nexora_platform::text::{Style, measure, render};
 use nexora_ui::gfx::Gfx;
 use nexora_ui::glass::{GlassParams, Tier};
-use std::cell::RefCell;
-use std::sync::atomic::{AtomicIsize, Ordering};
 use windows::UI::Color;
 use windows::UI::Composition::{CompositionStretch, Compositor, SpriteVisual};
-use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
-use windows::Win32::UI::Input::KeyboardAndMouse::{TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent};
+use windows::Win32::Foundation::HWND;
 use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::core::w;
-const WM_MOUSELEAVE: u32 = 0x02A3;
 use windows_core::Result;
 use windows_numerics::{Vector2, Vector3};
-
-pub const MENU_PICK: u32 = WM_APP + 12;
-pub const MENU_CLOSE: u32 = WM_APP + 13;
-
-static TARGET: AtomicIsize = AtomicIsize::new(0);
-
-#[derive(Clone)]
-pub struct Item {
-  pub id: usize,
-  pub label: String,
-  pub enabled: bool,
-  pub separator: bool,
-  pub accel: String,
-  pub sym: Option<nexora_core::symbols::Sym>,
-  pub toggle: Option<bool>,
-  pub heading: bool,
-  pub title: bool,
-  pub lead: Option<(nexora_core::symbols::Sym, bool)>,
-  pub trail: Vec<nexora_core::symbols::Sym>,
-  pub keep_open: bool,
-}
-
-impl Item {
-  pub fn action(id: usize, label: &str, enabled: bool) -> Item {
-    Item {
-      id,
-      label: label.to_string(),
-      enabled,
-      separator: false,
-      accel: String::new(),
-      sym: None,
-      toggle: None,
-      heading: false,
-      title: false,
-      lead: None,
-      trail: Vec::new(),
-      keep_open: false,
-    }
-  }
-  pub fn separator() -> Item {
-    Item {
-      separator: true,
-      ..Item::action(0, "", false)
-    }
-  }
-  pub fn heading(label: &str) -> Item {
-    Item {
-      heading: true,
-      ..Item::action(0, label, false)
-    }
-  }
-  pub fn switch(id: usize, label: &str, on: bool) -> Item {
-    Item {
-      title: true,
-      toggle: Some(on),
-      keep_open: true,
-      ..Item::action(id, label, true)
-    }
-  }
-  pub fn with_lead(mut self, s: nexora_core::symbols::Sym, on: bool) -> Item {
-    self.lead = Some((s, on));
-    self
-  }
-  pub fn with_trail(mut self, s: Vec<nexora_core::symbols::Sym>) -> Item {
-    self.trail = s;
-    self
-  }
-  pub fn keep_open(mut self) -> Item {
-    self.keep_open = true;
-    self
-  }
-  pub fn with_sym(mut self, s: Option<nexora_core::symbols::Sym>) -> Item {
-    self.sym = s;
-    self
-  }
-  pub fn with_accel(mut self, a: &str) -> Item {
-    self.accel = a.to_string();
-    self
-  }
-}
-
-#[derive(Clone, Copy, Debug)]
-pub struct Card {
-  pub radius: f32,
-  pub pad: f32,
-  pub min_w: f32,
-}
-
-const T_HIDE: usize = 77;
-
-struct Live {
-  rows: Vec<(f32, f32, Item)>,
-  size: (f32, f32),
-  hover: Option<usize>,
-  highlight: SpriteVisual,
-  boxes: Vec<windows::UI::Composition::ContainerVisual>,
-  pad: f32,
-  hl_max: Option<f32>,
-  owner_hides: bool,
-}
-
-thread_local! {
-    static LIVE: RefCell<Option<Live>> = const { RefCell::new(None) };
-}
-
-fn tint(src: &[u8], rgb: [u8; 3]) -> Vec<u8> {
-  let mut out = src.to_vec();
-  for px in out.chunks_exact_mut(4) {
-    let a = px[3] as u32;
-    px[0] = (rgb[2] as u32 * a / 255) as u8;
-    px[1] = (rgb[1] as u32 * a / 255) as u8;
-    px[2] = (rgb[0] as u32 * a / 255) as u8;
-  }
-  out
-}
-
-fn row_at(l: &Live, x: f32, y: f32) -> Option<usize> {
-  if x < 0.0 || y < 0.0 || x >= l.size.0 || y >= l.size.1 {
-    return None;
-  }
-  l.rows
-    .iter()
-    .position(|(ry, rh, it)| y >= *ry && y < ry + rh && !it.separator && it.enabled)
-}
-
-fn set_hover(live: &mut Live, hit: Option<usize>) {
-  let comp = live.highlight.Compositor().ok();
-  let row_center = |i: usize| Vector3 {
-    X: live.size.0 / 2.0,
-    Y: live.rows[i].0 + live.rows[i].1 / 2.0,
-    Z: 0.0,
-  };
-  if let (Some(comp), Some(old)) = (&comp, live.hover) {
-    if let Some(b) = live.boxes.get(old) {
-      let _ = crate::motion::hover_pop(comp, b, row_center(old), 1.0);
-    }
-  }
-  if let (Some(comp), Some(new)) = (&comp, hit) {
-    let k = crate::motion::fit_pop(crate::motion::HOVER_ROW, live.size.0 / 2.0 - live.pad, live.pad);
-    if let Some(b) = live.boxes.get(new) {
-      let _ = crate::motion::hover_pop(comp, b, row_center(new), k);
-    }
-    let _ = live.highlight.SetScale(Vector3 { X: 1.0, Y: 1.0, Z: 1.0 });
-    let hc = Vector3 {
-      X: live.size.0 / 2.0 - live.pad,
-      Y: live.rows[new].1 / 2.0,
-      Z: 0.0,
-    };
-    let _ = crate::motion::hover_pop(comp, &live.highlight, hc, k);
-  }
-  live.hover = hit;
-  match hit {
-    Some(i) => {
-      let (ry, rh, _) = &live.rows[i];
-      let _ = live.highlight.SetOffset(Vector3 {
-        X: live.pad,
-        Y: *ry,
-        Z: 0.0,
-      });
-      let _ = live.highlight.SetSize(Vector2 {
-        X: live.size.0 - 2.0 * live.pad,
-        Y: *rh,
-      });
-      if let Ok(comp) = live.highlight.Compositor() {
-        if let (Ok(g), Ok(clip)) = (comp.CreateRoundedRectangleGeometry(), comp.CreateGeometricClip()) {
-          let r = match live.hl_max {
-            Some(m) => (*rh / 2.0).min(m),
-            None => (*rh / 3.0).clamp(6.0, 9.0),
-          };
-          let _ = g.SetSize(Vector2 {
-            X: live.size.0 - 2.0 * live.pad,
-            Y: *rh,
-          });
-          let _ = g.SetCornerRadius(Vector2 { X: r, Y: r });
-          let _ = clip.SetGeometry(&g);
-          let _ = live.highlight.SetClip(&clip);
-        }
-      }
-      let _ = live.highlight.SetOpacity(1.0);
-    }
-    None => {
-      let _ = live.highlight.SetOpacity(0.0);
-    }
-  }
-}
-
-fn rounded(comp: &Compositor, r: (f32, f32, f32, f32), radius: f32, c: Color) -> Result<SpriteVisual> {
-  let v = comp.CreateSpriteVisual()?;
-  v.SetBrush(&comp.CreateColorBrushWithColor(c)?)?;
-  v.SetSize(Vector2 { X: r.2, Y: r.3 })?;
-  v.SetOffset(Vector3 { X: r.0, Y: r.1, Z: 0.0 })?;
-  let g = comp.CreateRoundedRectangleGeometry()?;
-  g.SetSize(Vector2 { X: r.2, Y: r.3 })?;
-  g.SetCornerRadius(Vector2 { X: radius, Y: radius })?;
-  let clip = comp.CreateGeometricClip()?;
-  clip.SetGeometry(&g)?;
-  v.SetClip(&clip)?;
-  Ok(v)
-}
-
-fn xy(lp: LPARAM) -> (f32, f32) {
-  ((lp.0 as i16) as f32, ((lp.0 >> 16) as i16) as f32)
-}
-
-unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
-  unsafe {
-    let target = HWND(TARGET.load(Ordering::Relaxed) as *mut _);
-    match m {
-      WM_MOUSEACTIVATE => LRESULT(MA_NOACTIVATE as isize),
-      WM_MOUSEMOVE => {
-        let (x, y) = xy(l);
-        let mut t = TRACKMOUSEEVENT {
-          cbSize: std::mem::size_of::<TRACKMOUSEEVENT>() as u32,
-          dwFlags: TME_LEAVE,
-          hwndTrack: h,
-          dwHoverTime: 0,
-        };
-        let _ = TrackMouseEvent(&mut t);
-        LIVE.with(|c| {
-          if let Some(live) = c.borrow_mut().as_mut() {
-            let hit = row_at(live, x, y).filter(|i| live.rows[*i].2.toggle.is_none());
-            if hit != live.hover {
-              set_hover(live, hit);
-            }
-          }
-        });
-        LRESULT(0)
-      }
-      WM_MOUSELEAVE => {
-        LIVE.with(|c| {
-          if let Some(live) = c.borrow_mut().as_mut() {
-            if live.hover.is_some() {
-              set_hover(live, None);
-            }
-          }
-        });
-        LRESULT(0)
-      }
-      WM_LBUTTONUP | WM_RBUTTONUP => {
-        let (x, y) = xy(l);
-        let picked = LIVE.with(|c| {
-          c.borrow().as_ref().and_then(|live| {
-            row_at(live, x, y).map(|i| (live.rows[i].2.id, live.rows[i].2.keep_open || live.owner_hides))
-          })
-        });
-        if let Some((id, keep)) = picked {
-          if !keep {
-            nexora_platform::input::end_dismiss();
-            let _ = ShowWindow(h, SW_HIDE);
-          }
-          let _ = PostMessageW(Some(target), MENU_PICK, WPARAM(id), LPARAM(0));
-        }
-        LRESULT(0)
-      }
-      WM_TIMER if w.0 == T_HIDE => {
-        let _ = KillTimer(Some(h), T_HIDE);
-        let _ = ShowWindow(h, SW_HIDE);
-        LRESULT(0)
-      }
-      _ => DefWindowProcW(h, m, w, l),
-    }
-  }
-}
 
 pub struct Menu {
   target: HWND,
@@ -328,7 +69,6 @@ impl Menu {
     self.card = card;
   }
 
-  /// Card menus (the net menu) are the Nexora menus; every other menu is a context menu.
   fn surface(&self) -> crate::prefs::Surface {
     if self.card.is_some() {
       crate::prefs::Surface::NexoraMenus
@@ -392,7 +132,7 @@ impl Menu {
     above: bool,
     right_aligned: bool,
   ) -> Result<()> {
-    TARGET.store(self.target.0 as isize, Ordering::Relaxed);
+    TARGET.store(self.target.0 as isize, std::sync::atomic::Ordering::Relaxed);
     let d = self.dpi;
     if self.closing {
       self.closing = false;

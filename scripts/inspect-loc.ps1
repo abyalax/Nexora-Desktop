@@ -9,17 +9,7 @@ $ErrorActionPreference = "Stop"
 
 # Source code extensions
 $Extensions = @(
-    ".cs", ".java", ".kt", ".kts",
-    ".js", ".jsx", ".mjs", ".cjs",
-    ".ts", ".tsx", ".vue", ".svelte",
-    ".py", ".go", ".rs", ".php",
-    ".rb", ".swift", ".dart",
-    ".c", ".h", ".cpp", ".hpp",
-    ".css", ".scss", ".sass", ".less",
-    ".html", ".htm",
-    ".sql", ".sh", ".ps1",
-    ".json", ".yaml", ".yml",
-    ".xml", ".graphql", ".gql"
+    ".rs"
 )
 
 # Directories to ignore
@@ -42,7 +32,10 @@ $ExcludedDirectories = @(
     "venv",
     "__pycache__",
     ".idea",
-    ".vscode"
+    ".vscode",
+    ".mods",
+    "assets",
+    "MacOS_Dock_TD"
 )
 
 $ResolvedPath = Resolve-Path $Path

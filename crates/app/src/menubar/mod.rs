@@ -8,23 +8,23 @@ mod wndproc;
 
 use crate::menu::{Item, MENU_CLOSE, MENU_PICK, Menu};
 use crate::popup::Popup;
-use crate::{prefs, services};
-use nexora_core::menubar::items::{
+pub(crate) use crate::{prefs, services};
+pub(crate) use nexora_core::menubar::items::{
   self, APP, BATT, BarInputs, CLOCK, CTRL, ITEM_MARGIN, LOGO, M_EDIT, M_FILE, M_HELP, M_VIEW, M_WIN, Menus, NATIVE0,
   SEARCH, STAGEI, Show, TextMetrics, WIFI,
 };
-use nexora_core::menubar::layout::{self as lay, Gap, Placed};
+pub(crate) use nexora_core::menubar::layout::{self as lay, Gap, Placed};
 use nexora_platform::icons::Bitmap;
-use nexora_platform::text::{ICON_FACE, Style, measure, render, render_face};
+pub(crate) use nexora_platform::text::{Style, measure};
 use nexora_platform::wins::{enumerate, focus, tracker};
-use nexora_platform::{keys, launch, log, radio, shell, sys, time};
+pub(crate) use nexora_platform::{keys, launch, log, radio, shell, sys, time};
 use nexora_ui::gfx::Gfx;
 use nexora_ui::glass::Tier;
 use std::cell::RefCell;
 use std::collections::HashMap;
 use windows::UI::Color;
 use windows::UI::Composition::{
-  CompositionDrawingSurface, CompositionStretch, Compositor, ContainerVisual, SpriteVisual,
+  CompositionDrawingSurface, Compositor, ContainerVisual, SpriteVisual,
 };
 use windows::Win32::Foundation::{HINSTANCE, HWND, LPARAM, LRESULT, WPARAM};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
@@ -46,39 +46,39 @@ const T_STATUS: usize = 2;
 const T_APP: usize = 3;
 const T_FS: usize = 4;
 const T_SIG: usize = 5;
-const BAR_W: i32 = 600;
-const APP_W: i32 = 800;
+pub(crate) const BAR_W: i32 = 600;
+pub(crate) const APP_W: i32 = 800;
 const NATIVE_CMD: usize = 100_000;
 
-struct Bar {
-  popup: Popup,
-  comp: Compositor,
-  gfx: Gfx,
-  dpi: f32,
-  screen: (i32, i32),
-  h: i32,
-  layer: ContainerVisual,
-  capsule: SpriteVisual,
-  bg: SpriteVisual,
-  hair: SpriteVisual,
-  cache: HashMap<String, (CompositionDrawingSurface, i32, i32)>,
-  left: Vec<Placed>,
-  right: Vec<Placed>,
-  app: String,
-  hidden: Vec<isize>,
-  menu: Menu,
-  open: Option<u32>,
-  hover: Option<u32>,
-  tracking: bool,
-  wifi: Option<bool>,
-  wifi_bars: Option<u8>,
-  bt: Option<bool>,
-  radios: Option<radio::Radios>,
-  dark_text: bool,
-  shadow: bool,
-  native: Vec<nexora_platform::menus::Top>,
-  native_hwnd: isize,
-  fullscreen: bool,
+pub(crate) struct Bar {
+  pub(crate) popup: Popup,
+  pub(crate) comp: Compositor,
+  pub(crate) gfx: Gfx,
+  pub(crate) dpi: f32,
+  pub(crate) screen: (i32, i32),
+  pub(crate) h: i32,
+  pub(crate) layer: ContainerVisual,
+  pub(crate) capsule: SpriteVisual,
+  pub(crate) bg: SpriteVisual,
+  pub(crate) hair: SpriteVisual,
+  pub(crate) cache: HashMap<String, (CompositionDrawingSurface, i32, i32)>,
+  pub(crate) left: Vec<Placed>,
+  pub(crate) right: Vec<Placed>,
+  pub(crate) app: String,
+  pub(crate) hidden: Vec<isize>,
+  pub(crate) menu: Menu,
+  pub(crate) open: Option<u32>,
+  pub(crate) hover: Option<u32>,
+  pub(crate) tracking: bool,
+  pub(crate) wifi: Option<bool>,
+  pub(crate) wifi_bars: Option<u8>,
+  pub(crate) bt: Option<bool>,
+  pub(crate) radios: Option<radio::Radios>,
+  pub(crate) dark_text: bool,
+  pub(crate) shadow: bool,
+  pub(crate) native: Vec<nexora_platform::menus::Top>,
+  pub(crate) native_hwnd: isize,
+  pub(crate) fullscreen: bool,
 }
 
 struct Ctl {
@@ -103,12 +103,12 @@ pub fn refresh_radios() {
   });
 }
 
-fn mt(key: &'static str) -> String {
+pub(crate) fn mt(key: &'static str) -> String {
   let t = prefs::tr(key);
   t.strip_prefix("Menu:").unwrap_or(t).to_string()
 }
 
-fn recolor(b: &Bitmap, rgb: [u8; 3]) -> Vec<u8> {
+pub(crate) fn recolor(b: &Bitmap, rgb: [u8; 3]) -> Vec<u8> {
   let mut out = b.bgra.clone();
   for px in out.chunks_exact_mut(4) {
     let a = px[3] as u32;

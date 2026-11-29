@@ -15,7 +15,7 @@ nexora-core = { path = "crates/core" }
 nexora-platform = { path = "crates/platform" }
 nexora-ui = { path = "crates/ui" }
 serde_json = "1"
-png = "0.17"
+png = "0.18.1"
 
 [profile.release]
 opt-level = "s"

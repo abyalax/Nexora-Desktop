@@ -33,6 +33,8 @@ impl Dock {
         self.hide_popups();
         match hide_effect {
           HideEffect::Move => {
+            // Ensure opacity is restored when using Move effect
+            let _ = self.stage.SetOpacity(1.0);
             self.animate_stage(self.win.1 as f32 + 8.0);
           }
           HideEffect::Fade => {
@@ -51,6 +53,8 @@ impl Dock {
         crate::topmost::request_raise();
         match hide_effect {
           HideEffect::Move => {
+            // Ensure opacity is restored when using Move effect
+            let _ = self.stage.SetOpacity(1.0);
             self.animate_stage(0.0);
           }
           HideEffect::Fade => {
@@ -60,7 +64,10 @@ impl Dock {
         }
         log::line("dock", "tampil");
       }
-      Transition::Keep => {}
+      Transition::Keep => {
+        // Ensure opacity is correct when keeping dock visible
+        let _ = self.stage.SetOpacity(1.0);
+      }
     }
   }
 

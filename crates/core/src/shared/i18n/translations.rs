@@ -1,27 +1,4 @@
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Lang {
-  Id,
-  En,
-}
-
-impl Lang {
-  pub fn parse(s: &str) -> Option<Lang> {
-    match s.trim().to_ascii_lowercase().as_str() {
-      "id" | "indonesia" | "indonesian" => Some(Lang::Id),
-      "en" | "english" | "inggris" => Some(Lang::En),
-      _ => None,
-    }
-  }
-  pub fn key(self) -> &'static str {
-    match self {
-      Lang::Id => "id",
-      Lang::En => "en",
-    }
-  }
-  pub const ALL: [Lang; 2] = [Lang::Id, Lang::En];
-}
-
-const EN: &[(&str, &str)] = &[
+pub const EN: &[(&str, &str)] = &[
   ("Pengaturan", "Settings"),
   ("Pengaturan nexora…", "Nexora Settings…"),
   ("MODE PENUH", "FULL MODE"),
@@ -402,7 +379,7 @@ const EN: &[(&str, &str)] = &[
   ("Nama panggilan", "Nickname"),
   ("Teks sapaan", "Greeting text"),
   ("Mencari lirik\u{2026}", "Looking for lyrics\u{2026}"),
-  ("Lirik tidak tersedia", "No lyrics available"),
+  ("Lirik tidak tersedia", "Ino lyrics available"),
   ("Lirik tanpa waktu", "Unsynced lyrics"),
   ("Tampilkan lirik di Menubar", "Show lyrics in the Menubar"),
   ("Cari lirik online (LRCLIB)", "Look up lyrics online (LRCLIB)"),
@@ -668,79 +645,3 @@ const EN: &[(&str, &str)] = &[
   ("Waktu & Tanggal", "Time & Date"),
   ("Waktu tampilan ikon tray baru", "New tray icon display time"),
 ];
-
-pub fn is_known(src: &str) -> bool {
-  EN.iter().any(|(k, _)| *k == src)
-}
-
-pub fn tr(lang: Lang, src: &'static str) -> &'static str {
-  match lang {
-    Lang::Id => src,
-    Lang::En => EN.iter().find(|(k, _)| *k == src).map(|(_, v)| *v).unwrap_or(src),
-  }
-}
-
-pub fn month_name(lang: Lang, m: u32, id: &'static str) -> &'static str {
-  match lang {
-    Lang::Id => id,
-    Lang::En => {
-      const N: [&str; 12] = [
-        "January",
-        "February",
-        "March",
-        "April",
-        "May",
-        "June",
-        "July",
-        "August",
-        "September",
-        "October",
-        "November",
-        "December",
-      ];
-      N.get((m.max(1) - 1) as usize % 12).copied().unwrap_or(id)
-    }
-  }
-}
-
-pub fn weekday_labels(lang: Lang, monday_first: bool, id: [&'static str; 7]) -> [&'static str; 7] {
-  match lang {
-    Lang::Id => id,
-    Lang::En => {
-      if monday_first {
-        ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-      } else {
-        ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-      }
-    }
-  }
-}
-
-#[cfg(test)]
-mod tests {
-  use super::*;
-
-  #[test]
-  fn indonesian_is_identity_and_english_translates() {
-    assert_eq!(tr(Lang::Id, "Buka"), "Buka");
-    assert_eq!(tr(Lang::En, "Buka"), "Open");
-    assert_eq!(tr(Lang::En, "tidak ada"), "tidak ada");
-  }
-
-  #[test]
-  fn no_duplicate_keys() {
-    for (i, (k, _)) in EN.iter().enumerate() {
-      assert!(!EN[i + 1..].iter().any(|(k2, _)| k2 == k), "duplikat: {k}");
-    }
-  }
-
-  #[test]
-  fn calendar_names() {
-    assert_eq!(month_name(Lang::En, 11, "November"), "November");
-    assert_eq!(month_name(Lang::En, 1, "Januari"), "January");
-    assert_eq!(
-      weekday_labels(Lang::En, true, ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"])[0],
-      "Mon"
-    );
-  }
-}

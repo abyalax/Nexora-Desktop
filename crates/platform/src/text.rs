@@ -1,4 +1,5 @@
 use crate::icons::Bitmap;
+use nexora_core::shared::font::{SUPERSAMPLE, downsample_alpha, from_supersampled, scaled_px};
 use windows::Win32::Foundation::{COLORREF, RECT, SIZE};
 use windows::Win32::Graphics::Gdi::{
   ANTIALIASED_QUALITY, BI_RGB, BITMAPINFO, BITMAPINFOHEADER, CLIP_DEFAULT_PRECIS, CreateCompatibleDC, CreateDIBSection,
@@ -14,14 +15,29 @@ pub fn text_face() -> &'static str {
   text_face_with_index(0)
 }
 
+/// Resolved family for a stored `display_font` index. Each option is resolved once, so changing the font
+/// in Settings takes effect without a restart (a single shared cache froze the first index requested).
 pub fn text_face_with_index(display_index: u8) -> &'static str {
-  static FACE: std::sync::OnceLock<&'static str> = std::sync::OnceLock::new();
-  FACE.get_or_init(|| {
-    let bundled = load_bundled_fonts();
+  use nexora_core::shared::font::NAMES;
+  static FACES: [std::sync::OnceLock<&'static str>; NAMES.len()] = [const { std::sync::OnceLock::new() }; NAMES.len()];
+  // An unknown index selects the first option, like `font::family`.
+  let slot = if (display_index as usize) < NAMES.len() {
+    display_index as usize
+  } else {
+    0
+  };
+  FACES[slot].get_or_init(|| {
+    let bundled = bundled_inter();
     let face = resolve_display_font(display_index, bundled);
     crate::log::line("font", &format!("selected font: {} (bundled: {})", face, bundled));
     face
   })
+}
+
+/// Loads the fonts shipped next to the executable once per process.
+fn bundled_inter() -> bool {
+  static BUNDLED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+  *BUNDLED.get_or_init(load_bundled_fonts)
 }
 
 fn resolve_display_font(display_index: u8, bundled_inter: bool) -> &'static str {
@@ -134,9 +150,8 @@ fn font(style: &Style, face: &str) -> windows::Win32::Graphics::Gdi::HFONT {
 fn measure_scaled_with_face(text: &str, style: &Style, face: &str, scale: f32) -> (i32, i32) {
   unsafe {
     let dc = CreateCompatibleDC(None);
-    let scaled_px = (style.px as f32 * scale).round() as i32;
     let big = Style {
-      px: scaled_px * SS,
+      px: scaled_px(style.px, scale) * SS,
       weight: style.weight,
     };
     let f = font(&big, face);
@@ -147,9 +162,8 @@ fn measure_scaled_with_face(text: &str, style: &Style, face: &str, scale: f32) -
     SelectObject(dc, old);
     let _ = DeleteObject(HGDIOBJ(f.0));
     let _ = DeleteDC(dc);
-    let scaled_w = ((sz.cx as f32 / scale) + SS as f32 - 1.0) / SS as f32;
-    let scaled_h = ((sz.cy as f32 / scale) + SS as f32 - 1.0) / SS as f32;
-    (scaled_w as i32, scaled_h as i32)
+    // The font is already scaled, so the extent is in output pixels once the supersampling is divided out.
+    (from_supersampled(sz.cx), from_supersampled(sz.cy))
   }
 }
 
@@ -181,64 +195,23 @@ pub fn render_with_scale(text: &str, style: &Style, face: &str, scale: f32, w: i
   if w <= 0 || h <= 0 || text.is_empty() {
     return None;
   }
-  let scaled_px = (style.px as f32 * scale).round() as i32;
-
-  // For scale < 1.0, render directly without supersampling
-  if scale < 1.0 {
-    return render_raw(
-      text,
-      &Style {
-        px: scaled_px,
-        weight: style.weight,
-      },
-      face,
-      w,
-      h,
-    );
-  }
-
-  // For scale >= 1.0, use supersampling for better quality
+  // `w` x `h` is the output size (as returned by `measure_*`). The canvas is exactly `SS` times larger and the
+  // scale only changes the font size, so the glyphs are never cropped, ellipsized or sampled with a wrong stride.
   let big = render_raw(
     text,
     &Style {
-      px: scaled_px * SS,
+      px: scaled_px(style.px, scale) * SS,
       weight: style.weight,
     },
     face,
-    (w as f32 * scale).round() as i32,
-    (h as f32 * scale).round() as i32,
+    w * SS,
+    h * SS,
   )?;
-  let (w, h, s) = (w as usize, h as usize, SS as usize);
-  let big_w = big.w as usize;
-  let mut out = vec![0u8; w * h * 4];
-  for y in 0..h {
-    for x in 0..w {
-      let mut sum = 0u32;
-      for dy in 0..s {
-        let src_y = y * s + dy;
-        if src_y >= big.h as usize {
-          continue;
-        }
-        let row = (src_y * big_w + x * s) * 4;
-        for dx in 0..s {
-          let src_x = x * s + dx;
-          if src_x >= big_w {
-            continue;
-          }
-          let idx = row + src_x * 4 + 3;
-          if idx < big.bgra.len() {
-            sum += big.bgra[idx] as u32;
-          }
-        }
-      }
-      let a = (sum / (s * s) as u32) as u8;
-      out[(y * w + x) * 4..(y * w + x) * 4 + 4].copy_from_slice(&[a, a, a, a]);
-    }
-  }
+  let bgra = downsample_alpha(&big.bgra, w as usize, h as usize)?;
   Some(Bitmap {
     w: w as u32,
     h: h as u32,
-    bgra: out,
+    bgra,
   })
 }
 
@@ -246,7 +219,7 @@ pub fn render_face(text: &str, style: &Style, face: &str, w: i32, h: i32) -> Opt
   render_with_scale(text, style, face, 1.0, w, h)
 }
 
-const SS: i32 = 3;
+const SS: i32 = SUPERSAMPLE as i32;
 
 fn render_raw(text: &str, style: &Style, face: &str, w: i32, h: i32) -> Option<Bitmap> {
   if w <= 0 || h <= 0 || text.is_empty() {
@@ -322,5 +295,56 @@ mod tests {
     for f in [pick_face(true, false), pick_face(false, true), pick_face(false, false)] {
       assert!(!f.contains("SF Pro"));
     }
+  }
+}
+
+#[cfg(all(test, windows))]
+mod render_tests {
+  use super::*;
+
+  const FACE: &str = "Segoe UI";
+  const TEXT: &str = "Nexora Dock";
+
+  /// First and last column that carries any ink.
+  fn ink_span(b: &Bitmap) -> Option<(usize, usize)> {
+    let w = b.w as usize;
+    let cols: Vec<usize> = (0..w)
+      .filter(|&x| (0..b.h as usize).any(|y| b.bgra[(y * w + x) * 4 + 3] > 0))
+      .collect();
+    Some((*cols.first()?, *cols.last()?))
+  }
+
+  #[test]
+  fn ink_spans_the_measured_width_at_every_scale() {
+    let style = Style { px: 16, weight: 400 };
+    for scale in [0.75_f32, 1.0, 1.5, 2.0] {
+      let (w, h) = measure_scaled_with_face(TEXT, &style, FACE, scale);
+      let bmp = render_with_scale(TEXT, &style, FACE, scale, w, h).expect("bitmap");
+      assert_eq!((bmp.w as i32, bmp.h as i32), (w, h), "scale {scale}");
+      let (first, last) = ink_span(&bmp).expect("text has ink");
+      assert!(first < (w as usize) / 4, "scale {scale}: text starts at {first} of {w}");
+      assert!(
+        last >= (w as usize) * 3 / 4,
+        "scale {scale}: text ends at {last} of {w}"
+      );
+    }
+  }
+
+  #[test]
+  fn measured_size_follows_the_scale() {
+    let style = Style { px: 16, weight: 400 };
+    let (w1, h1) = measure_scaled_with_face(TEXT, &style, FACE, 1.0);
+    let (w2, h2) = measure_scaled_with_face(TEXT, &style, FACE, 2.0);
+    assert!((w2 - 2 * w1).abs() <= 4, "width {w1} -> {w2}");
+    assert!((h2 - 2 * h1).abs() <= 4, "height {h1} -> {h2}");
+  }
+
+  #[test]
+  fn each_display_font_index_resolves_on_its_own() {
+    // Index 1 must not return the face cached for index 0.
+    let first = text_face_with_index(0);
+    let second = text_face_with_index(1);
+    assert_eq!(first, resolve_display_font(0, bundled_inter()));
+    assert_eq!(second, resolve_display_font(1, bundled_inter()));
   }
 }
