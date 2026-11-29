@@ -324,8 +324,8 @@ impl Dock {
     if self.state.off {
       return;
     }
-    let d = self.dpi;
-    let strip = (self.margin + self.card_h + 4.0 * d).ceil() as i32;
+    // Reserve exactly the card plus its screen-edge margin; magnification headroom may overlap windows.
+    let strip = (self.margin + self.card_h).ceil() as i32;
     let r = nexora_platform::shell::appbar::reserve_bottom(self.hwnd, self.screen.0, self.screen.1, strip);
     log::line("appbar", &format!("strip={strip} hasil={r:?}"));
   }
