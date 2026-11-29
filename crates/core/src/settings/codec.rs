@@ -12,7 +12,7 @@ impl Settings {
       .filter(|(key, _)| key.trim() == "settings_version")
       .filter_map(|(_, value)| value.trim().parse::<u16>().ok())
       .filter(|version| *version > 0)
-      .last()
+      .next_back()
       .unwrap_or(1);
     let mut settings = Settings {
       schema_version,
@@ -169,12 +169,12 @@ mod tests {
     let low = Settings::parse("dock_size=-9\ndock_gap=-9\ndock_zoom=-9\ndock_margin=-9\n");
     assert_eq!(
       (low.dock_size, low.dock_gap, low.dock_zoom, low.dock_margin),
-      (32, 0, 100, 0)
+      (5, 0, 100, 0)
     );
     let high = Settings::parse("dock_size=999\ndock_gap=999\ndock_zoom=999\ndock_margin=999\n");
     assert_eq!(
       (high.dock_size, high.dock_gap, high.dock_zoom, high.dock_margin),
-      (72, 48, 250, 60)
+      (72, 48, 500, 60)
     );
     let garbage = Settings::parse("dock_size=big\ndock_gap=\n");
     assert_eq!((garbage.dock_size, garbage.dock_gap), (48, 14));

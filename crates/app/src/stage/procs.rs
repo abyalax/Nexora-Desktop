@@ -63,10 +63,10 @@ pub(super) unsafe extern "system" fn ctl_proc(hwnd: HWND, msg: u32, wp: WPARAM, 
           T_HIDE => {
             let _ = KillTimer(Some(hwnd), T_HIDE);
             with(|s| {
-              if let Some(st) = &s.strip {
-                if !st.shown {
-                  st.popup.hide();
-                }
+              if let Some(st) = &s.strip
+                && !st.shown
+              {
+                st.popup.hide();
               }
             });
           }

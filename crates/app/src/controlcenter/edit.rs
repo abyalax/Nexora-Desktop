@@ -71,14 +71,14 @@ impl Cc {
     p.preview = layout;
     p.shift.clear();
     let content = p.popup.content.clone();
-    if let Some(m) = p.mods.get(i) {
-      if let Some(c) = &m.cont {
-        if let Ok(k) = content.Children() {
-          let _ = k.Remove(c);
-          let _ = k.InsertAtTop(c);
-        }
-        let _ = motion::hover_pop(&comp, c, center_of(m.rect), 1.08);
+    if let Some(m) = p.mods.get(i)
+      && let Some(c) = &m.cont
+    {
+      if let Ok(k) = content.Children() {
+        let _ = k.Remove(c);
+        let _ = k.InsertAtTop(c);
       }
+      let _ = motion::hover_pop(&comp, c, center_of(m.rect), 1.08);
     }
   }
   pub(super) fn drag_move(&mut self, x: f32, y: f32) {
@@ -307,10 +307,9 @@ impl Cc {
       .panel
       .as_ref()
       .and_then(|p| p.mods.iter().find(|m| m.placed.kind == kind))
+      && let Some(c) = &m.cont
     {
-      if let Some(c) = &m.cont {
-        let _ = motion::pop_out(&self.comp, c, center_of(m.rect), 0.4, 180);
-      }
+      let _ = motion::pop_out(&self.comp, c, center_of(m.rect), 0.4, 180);
     }
     self.pending_remove = Some(kind);
     unsafe {

@@ -28,11 +28,12 @@ impl Win {
         vec![
           RowDef::Slider(prefs::tr("Ukuran ikon"), s.dock_size, 4),
           RowDef::Slider(prefs::tr("Jarak antar ikon"), s.dock_gap, 5),
-          RowDef::GatedSlider(
+          RowDef::WideSlider(
             prefs::tr("Zoom saat hover"),
-            s.dock_zoom,
+            s.dock_zoom as f32,
             6,
-            nexora_core::settings::Dependencies::from_settings(&s.extra).dock_magnification,
+            nexora_core::settings::NumericSlider::new(100.0, 500.0, 1.0).unwrap_or_default(),
+            "%",
           ),
           RowDef::Slider(prefs::tr("Jarak dari tepi bawah"), s.dock_margin, 7),
           RowDef::Slider(prefs::tr("Kebulatan sudut"), s.dock_round, 2),

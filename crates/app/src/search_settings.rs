@@ -23,6 +23,10 @@ pub fn show() {
   );
   nexora_platform::log::line(
     "search_settings",
+    "  search_scale (50-200, UI scale percentage) - default: 100",
+  );
+  nexora_platform::log::line(
+    "search_settings",
     "After editing settings.cfg, quit and restart nexora-search.exe to apply changes",
   );
 }

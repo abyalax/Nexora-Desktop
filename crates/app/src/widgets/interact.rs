@@ -3,7 +3,7 @@ use super::*;
 impl Mgr {
   pub(super) fn tick(&mut self) {
     self.ticks = self.ticks.wrapping_add(1);
-    if self.ticks % 2 == 0 {
+    if self.ticks.is_multiple_of(2) {
       if let (Some(prev), Some(now)) = (self.cpu_prev, sys::cpu_times()) {
         self.cpu = widgets::cpu_percent(prev, now);
         self.cpu_prev = Some(now);

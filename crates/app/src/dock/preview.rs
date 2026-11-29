@@ -134,25 +134,23 @@ impl Preview {
       } else {
         thumbnail::register(self.popup.hwnd.0 as isize, *hwnd)
       };
-      if *minimized {
-        if let Some(s) = icon {
-          let sz = (64.0 * d) as i32;
-          let brush = comp.CreateSurfaceBrushWithSurface(s)?;
-          brush.SetStretch(CompositionStretch::Uniform)?;
-          let sprite = comp.CreateSpriteVisual()?;
-          sprite.SetBrush(&brush)?;
-          sprite.SetSize(Vector2 {
-            X: sz as f32,
-            Y: sz as f32,
-          })?;
-          sprite.SetOffset(Vector3 {
-            X: (x0 + (tw - sz) / 2) as f32,
-            Y: (pad + (th - sz) / 2) as f32,
-            Z: 0.0,
-          })?;
-          sprite.SetOpacity(0.55)?;
-          self.popup.content.Children()?.InsertAtTop(&sprite)?;
-        }
+      if *minimized && let Some(s) = icon {
+        let sz = (64.0 * d) as i32;
+        let brush = comp.CreateSurfaceBrushWithSurface(s)?;
+        brush.SetStretch(CompositionStretch::Uniform)?;
+        let sprite = comp.CreateSpriteVisual()?;
+        sprite.SetBrush(&brush)?;
+        sprite.SetSize(Vector2 {
+          X: sz as f32,
+          Y: sz as f32,
+        })?;
+        sprite.SetOffset(Vector3 {
+          X: (x0 + (tw - sz) / 2) as f32,
+          Y: (pad + (th - sz) / 2) as f32,
+          Z: 0.0,
+        })?;
+        sprite.SetOpacity(0.55)?;
+        self.popup.content.Children()?.InsertAtTop(&sprite)?;
       }
       if let Some(t) = thumb {
         let (sw, sh) = thumbnail::source_size(t)

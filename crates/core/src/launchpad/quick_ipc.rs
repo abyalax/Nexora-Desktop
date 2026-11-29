@@ -13,15 +13,19 @@ pub enum Command {
   Toggle(Mode),
   /// Close the process.
   Quit,
+  /// Reload settings from settings.cfg (sent when Settings window saves changes).
+  ReloadSettings,
 }
 
 const QUIT_CODE: usize = 99;
+const RELOAD_CODE: usize = 98;
 
 impl Command {
   pub fn to_code(self) -> usize {
     match self {
       Command::Toggle(m) => m.digit() as usize,
       Command::Quit => QUIT_CODE,
+      Command::ReloadSettings => RELOAD_CODE,
     }
   }
 
@@ -29,6 +33,7 @@ impl Command {
     match code {
       0 => Some(Command::Toggle(Mode::Search)),
       QUIT_CODE => Some(Command::Quit),
+      RELOAD_CODE => Some(Command::ReloadSettings),
       d => Mode::from_digit(u32::try_from(d).ok()?).map(Command::Toggle),
     }
   }
@@ -134,6 +139,9 @@ pub fn spawn_args(args: Args) -> Vec<String> {
       v.push("--mode".to_string());
       v.push(mode_name(m).to_string());
     }
+    Some(Command::ReloadSettings) => {
+      // ReloadSettings is only for IPC messages, not command line args
+    }
     None => {}
   }
   if let Some(p) = args.parent {
@@ -158,6 +166,10 @@ mod tests {
       );
     }
     assert_eq!(Command::from_code(Command::Quit.to_code()), Some(Command::Quit));
+    assert_eq!(
+      Command::from_code(Command::ReloadSettings.to_code()),
+      Some(Command::ReloadSettings)
+    );
     assert_eq!(Command::from_code(5), None);
     assert_eq!(Command::from_code(usize::MAX), None);
   }
@@ -224,6 +236,12 @@ mod tests {
       parent: None,
     };
     assert_eq!(parse_args(spawn_args(q)), q);
+    let r = Args {
+      command: Some(Command::ReloadSettings),
+      parent: None,
+    };
+    // ReloadSettings doesn't have a command-line representation
+    assert!(spawn_args(r).is_empty());
     assert!(spawn_args(Args::default()).is_empty());
   }
 }

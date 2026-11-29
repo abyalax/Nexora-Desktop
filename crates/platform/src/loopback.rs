@@ -112,11 +112,11 @@ fn session(stop: &AtomicBool, notify: &(dyn Fn() + Send), analyzer: &mut Analyze
       std::thread::sleep(Duration::from_millis(32));
       if last_check.elapsed() >= Duration::from_secs(2) {
         last_check = Instant::now();
-        if let Ok(d) = enumerator.GetDefaultAudioEndpoint(eRender, eConsole) {
-          if device_id(&d) != id {
-            let _ = client.Stop();
-            return Err("perangkat berganti");
-          }
+        if let Ok(d) = enumerator.GetDefaultAudioEndpoint(eRender, eConsole)
+          && device_id(&d) != id
+        {
+          let _ = client.Stop();
+          return Err("perangkat berganti");
         }
       }
       loop {

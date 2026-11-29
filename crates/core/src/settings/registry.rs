@@ -121,6 +121,25 @@ macro_rules! int_row {
   };
 }
 
+macro_rules! int_row_u16 {
+  ($key:literal, $field:ident, $owner:ident, $min:literal, $max:literal, $default:literal) => {
+    row!(
+      $key,
+      $owner,
+      Kind::Integer { min: $min, max: $max },
+      $default,
+      |s: &mut Settings, v: &str, _state: &mut ParseState| {
+        if let Ok(value) = v.parse::<i32>() {
+          s.$field = value.clamp($min, $max) as u16;
+        }
+      },
+      |s: &Settings, out: &mut String| {
+        let _ = writeln!(out, "{}={}", $key, s.$field);
+      }
+    )
+  };
+}
+
 macro_rules! percent_row {
   ($key:literal, $field:ident, $owner:ident, $min:literal, $max:literal, $default:literal) => {
     row!(
@@ -229,9 +248,9 @@ pub const LEGACY: &[Entry] = &[
   enum_row!("notch_material", notch_material, Material, Island, "black"),
   int_row!("notch_round", notch_round, Island, 0, 100, "50"),
   bool_row!("autostart", autostart, General, "false"),
-  int_row!("dock_size", dock_size, Dock, 32, 72, "48"),
+  int_row!("dock_size", dock_size, Dock, 5, 72, "48"),
   int_row!("dock_gap", dock_gap, Dock, 0, 48, "14"),
-  int_row!("dock_zoom", dock_zoom, Dock, 100, 250, "200"),
+  int_row_u16!("dock_zoom", dock_zoom, Dock, 100, 500, "200"),
   int_row!("dock_margin", dock_margin, Dock, 0, 60, "8"),
   bool_row!("anim", anim, General, "true"),
   bool_row!("refraction", refraction, Appearance, "true"),

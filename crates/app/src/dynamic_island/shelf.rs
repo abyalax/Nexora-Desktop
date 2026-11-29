@@ -10,10 +10,10 @@ impl Notch {
         continue;
       }
       let bmp = nexora_platform::icons::thumbnail(&it.path, px).or_else(|| nexora_platform::icons::load(&it.path, px));
-      if let Some(b) = bmp {
-        if let Ok(s) = self.paint.gfx.surface_from_bgra(b.w, b.h, &b.bgra) {
-          self.shelf_icons.insert(it.path.clone(), s);
-        }
+      if let Some(b) = bmp
+        && let Ok(s) = self.paint.gfx.surface_from_bgra(b.w, b.h, &b.bgra)
+      {
+        self.shelf_icons.insert(it.path.clone(), s);
       }
     }
   }

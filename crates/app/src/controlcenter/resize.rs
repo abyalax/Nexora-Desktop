@@ -36,10 +36,10 @@ impl Cc {
     };
     let content = p.popup.content.clone();
     let old = p.ghost.clone();
-    if let Some(g) = old {
-      if let Ok(k) = content.Children() {
-        let _ = k.Remove(&g);
-      }
+    if let Some(g) = old
+      && let Ok(k) = content.Children()
+    {
+      let _ = k.Remove(&g);
     }
     let Ok(g) = self.comp.CreateContainerVisual() else {
       return;

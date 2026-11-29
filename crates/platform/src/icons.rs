@@ -95,15 +95,15 @@ pub fn is_themed(path: &str) -> bool {
 }
 
 pub fn load(path: &str, px: i32) -> Option<Bitmap> {
-  if let Some(img) = override_for(path) {
-    if let Some(b) = crate::wic::decode_file_fit(&img, px as u32) {
-      return Some(b);
-    }
+  if let Some(img) = override_for(path)
+    && let Some(b) = crate::wic::decode_file_fit(&img, px as u32)
+  {
+    return Some(b);
   }
-  if let Some(img) = crate::iconpack::lookup(path) {
-    if let Some(b) = crate::wic::decode_file_fit(&img, px as u32) {
-      return Some(b);
-    }
+  if let Some(img) = crate::iconpack::lookup(path)
+    && let Some(b) = crate::wic::decode_file_fit(&img, px as u32)
+  {
+    return Some(b);
   }
   load_shell(path, px)
 }
@@ -153,8 +153,8 @@ pub fn thumbnail(path: &str, px: i32) -> Option<Bitmap> {
     if lines == 0 {
       return None;
     }
-    if buf.chunks_exact(4).all(|p| p[3] == 0) {
-      for p in buf.chunks_exact_mut(4) {
+    if buf.as_chunks::<4>().0.iter().all(|p| p[3] == 0) {
+      for p in buf.as_chunks_mut::<4>().0 {
         p[3] = 255;
       }
     }

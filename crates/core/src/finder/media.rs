@@ -21,10 +21,8 @@ pub fn budget(screen_w: f32, used_w: f32, margin: f32) -> Option<f32> {
 /// The text of the item. With the lyrics menu on (FLB-13) and a current line, the line wins; otherwise the title,
 /// followed by the artist when there is one.
 pub fn label(title: &str, artist: &str, lyric: Option<&str>, show_lyrics: bool) -> String {
-  if show_lyrics {
-    if let Some(l) = lyric.map(str::trim).filter(|l| !l.is_empty()) {
-      return l.to_string();
-    }
+  if show_lyrics && let Some(l) = lyric.map(str::trim).filter(|l| !l.is_empty()) {
+    return l.to_string();
   }
   match (title.trim(), artist.trim()) {
     ("", "") => String::new(),

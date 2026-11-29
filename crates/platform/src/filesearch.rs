@@ -18,10 +18,11 @@ pub fn roots() -> Vec<PathBuf> {
       }
     }
   }
-  if let Some(od) = std::env::var_os("OneDrive").map(PathBuf::from) {
-    if od.is_dir() && !v.iter().any(|p| p.starts_with(&od)) {
-      v.push(od);
-    }
+  if let Some(od) = std::env::var_os("OneDrive").map(PathBuf::from)
+    && od.is_dir()
+    && !v.iter().any(|p| p.starts_with(&od))
+  {
+    v.push(od);
   }
   v
 }

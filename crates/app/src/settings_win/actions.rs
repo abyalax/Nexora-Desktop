@@ -69,10 +69,10 @@ pub(super) unsafe fn dispatch(hwnd: HWND, act: Option<Action>) {
           0,
           SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
         );
-        if let Some(p) = picked {
-          if crate::menubar::logo::set(&p) {
-            prefs::broadcast();
-          }
+        if let Some(p) = picked
+          && crate::menubar::logo::set(&p)
+        {
+          prefs::broadcast();
         }
       }
       Some(Action::WidgetStyle(v)) => prefs::update(|s| s.widget_style = v),

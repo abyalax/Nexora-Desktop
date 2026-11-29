@@ -18,7 +18,7 @@ pub fn init(control_hwnd: HWND) {
     TRAY_HWND = Some(control_hwnd);
     let hi = GetModuleHandleW(None).map(|h| HINSTANCE(h.0)).ok();
     let (cx, cy) = (GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON));
-    let icon = match LoadImageW(hi, PCWSTR(1 as *const u16), IMAGE_ICON, cx, cy, LR_SHARED) {
+    let icon = match LoadImageW(hi, PCWSTR(std::ptr::dangling::<u16>()), IMAGE_ICON, cx, cy, LR_SHARED) {
       Ok(h) if !h.is_invalid() => HICON(h.0),
       _ => LoadIconW(None, IDI_APPLICATION).unwrap_or_default(),
     };

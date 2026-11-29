@@ -86,12 +86,11 @@ impl Notch {
         self.swap_lyric();
       } else if self.mode == Mode::Open(Tab::Play) || self.look.view == View::Compact(state::Activity::Player) {
         self.render();
-        if forward {
-          if let Some(sc) = &self.live_vis.lyric_scroll {
-            if let Ok(o) = sc.cast::<CompositionObject>() {
-              let _ = keyframes(&self.paint.comp, &o, "Offset.Y", self.live_vis.lyric_shift, 0.0, 420, 0);
-            }
-          }
+        if forward
+          && let Some(sc) = &self.live_vis.lyric_scroll
+          && let Ok(o) = sc.cast::<CompositionObject>()
+        {
+          let _ = keyframes(&self.paint.comp, &o, "Offset.Y", self.live_vis.lyric_shift, 0.0, 420, 0);
         }
       }
     }
@@ -116,12 +115,12 @@ impl Notch {
       timer(self.hwnd, T_GHOST, ms + 60);
     }
     self.render();
-    if let Some(v) = &self.live_vis.lyric {
-      if let (Ok(o), Ok(at)) = (v.cast::<CompositionObject>(), v.Offset()) {
-        let comp = &self.paint.comp;
-        let _ = keyframes(comp, &o, "Opacity", 0.0, 1.0, ms, 40);
-        let _ = keyframes(comp, &o, "Offset.Y", at.Y + rise, at.Y, ms + 40, 0);
-      }
+    if let Some(v) = &self.live_vis.lyric
+      && let (Ok(o), Ok(at)) = (v.cast::<CompositionObject>(), v.Offset())
+    {
+      let comp = &self.paint.comp;
+      let _ = keyframes(comp, &o, "Opacity", 0.0, 1.0, ms, 40);
+      let _ = keyframes(comp, &o, "Offset.Y", at.Y + rise, at.Y, ms + 40, 0);
     }
   }
 }

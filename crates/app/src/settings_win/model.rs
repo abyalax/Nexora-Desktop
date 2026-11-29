@@ -202,8 +202,8 @@ impl Page {
       Page::Dock => "Dock",
       Page::Island => "Dynamic Island",
       Page::Stage => "Stage Manager",
-      Page::Appearance => "Tampilan",
-      Page::Advanced => "Lanjutan",
+      Page::Appearance => "Appearance",
+      Page::Advanced => "Advanced",
     }
   }
 

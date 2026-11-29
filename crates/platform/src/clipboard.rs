@@ -125,10 +125,10 @@ unsafe fn read_text(hwnd: HWND) -> Option<String> {
 unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
   unsafe {
     if msg == WM_CLIPBOARDUPDATE {
-      if ENABLED.load(Ordering::Relaxed) {
-        if let Some(t) = read_text(hwnd) {
-          push(&mut HISTORY.lock().unwrap(), &t, now_secs());
-        }
+      if ENABLED.load(Ordering::Relaxed)
+        && let Some(t) = read_text(hwnd)
+      {
+        push(&mut HISTORY.lock().unwrap(), &t, now_secs());
       }
       return LRESULT(0);
     }

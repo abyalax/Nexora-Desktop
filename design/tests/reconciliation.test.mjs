@@ -8,7 +8,7 @@ const { defaultSettings, prefPages } = require("../settings-schema.js");
 // [row, section, key, min, max, default]
 const RANGES = [
   [1, "dock", "iconSize", 32, 72, 48],
-  [2, "dock", "iconSpacing", 0, 24, 14],
+  [2, "dock", "iconSpacing", 0, 48, 14],
   [3, "dock", "edgeDistance", 0, 60, 8],
   [4, "island", "rounding", 0, 100, 50],
   [5, "shared", "globalBlur", 0, 100, 60],

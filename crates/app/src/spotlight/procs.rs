@@ -55,6 +55,10 @@ pub unsafe extern "system" fn ctl_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPA
       }
       m if m == prefs::WM_PREFS => {
         clipboard::set_enabled(prefs::get().clipboard_history);
+        with_spot(|s| {
+          s.update_geometry();
+          s.render();
+        });
         LRESULT(0)
       }
       m if m == crate::search_tray::WM_TRAY => crate::search_tray::handle_tray_message(hwnd, lp),
@@ -68,24 +72,26 @@ pub unsafe extern "system" fn spot_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LP
     match msg {
       WM_CHAR => {
         let c = wp.0 as u32;
-        if c >= 32 && c != 127 && !ctrl_down() {
-          if let Some(ch) = char::from_u32(c) {
-            with_spot(|s| {
-              if s.editing.is_some() {
-                if ch.is_ascii_alphanumeric() && s.edit_buf.len() < 6 {
-                  s.edit_buf.push(ch.to_ascii_lowercase());
-                  s.render();
-                }
-                return;
+        if c >= 32
+          && c != 127
+          && !ctrl_down()
+          && let Some(ch) = char::from_u32(c)
+        {
+          with_spot(|s| {
+            if s.editing.is_some() {
+              if ch.is_ascii_alphanumeric() && s.edit_buf.len() < 6 {
+                s.edit_buf.push(ch.to_ascii_lowercase());
+                s.render();
               }
-              s.query.push(ch);
-              if matches!(s.mode, Mode::Search | Mode::Files) {
-                s.request_files();
-              }
-              s.rebuild_rows();
-              s.render();
-            });
-          }
+              return;
+            }
+            s.query.push(ch);
+            if matches!(s.mode, Mode::Search | Mode::Files) {
+              s.request_files();
+            }
+            s.rebuild_rows();
+            s.render();
+          });
         }
         LRESULT(0)
       }
@@ -242,11 +248,11 @@ pub unsafe extern "system" fn spot_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LP
             Some(HitKind::Row(i)) | Some(HitKind::Cell(i)) => Some(i),
             _ => None,
           };
-          if let Some(i) = idx {
-            if i != s.sel {
-              s.sel = i;
-              s.render();
-            }
+          if let Some(i) = idx
+            && i != s.sel
+          {
+            s.sel = i;
+            s.render();
           }
         });
         LRESULT(0)

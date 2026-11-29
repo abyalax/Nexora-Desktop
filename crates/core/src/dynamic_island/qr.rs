@@ -180,14 +180,14 @@ impl Grid {
 
 fn mask_bit(mask: u8, x: usize, y: usize) -> bool {
   match mask {
-    0 => (x + y) % 2 == 0,
-    1 => y % 2 == 0,
-    2 => x % 3 == 0,
-    3 => (x + y) % 3 == 0,
-    4 => (x / 3 + y / 2) % 2 == 0,
+    0 => (x + y).is_multiple_of(2),
+    1 => y.is_multiple_of(2),
+    2 => x.is_multiple_of(3),
+    3 => (x + y).is_multiple_of(3),
+    4 => (x / 3 + y / 2).is_multiple_of(2),
     5 => x * y % 2 + x * y % 3 == 0,
-    6 => (x * y % 2 + x * y % 3) % 2 == 0,
-    _ => ((x + y) % 2 + x * y % 3) % 2 == 0,
+    6 => (x * y % 2 + x * y % 3).is_multiple_of(2),
+    _ => ((x + y) % 2 + x * y % 3).is_multiple_of(2),
   }
 }
 
@@ -255,7 +255,7 @@ pub fn encode(text: &str) -> Option<Matrix> {
   }
   let room = cap * 8 - bits.len();
   push(0, room.min(4), &mut bits);
-  while bits.len() % 8 != 0 {
+  while !bits.len().is_multiple_of(8) {
     bits.push(false);
   }
   let mut data: Vec<u8> = bits

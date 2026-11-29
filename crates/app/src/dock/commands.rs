@@ -46,39 +46,39 @@ impl Dock {
     if info.trash {
       items.push(crate::menu::Item::action(
         CMD_TRASH_OPEN,
-        crate::prefs::tr("Buka"),
+        crate::prefs::tr("Open"),
         true,
       ));
       items.push(crate::menu::Item::action(
         CMD_TRASH_EMPTY,
-        crate::prefs::tr("Kosongkan tempat sampah"),
+        crate::prefs::tr("Clean Up Recycle Bin"),
         true,
       ));
     }
     if let Some(it) = &info.item {
-      items.push(crate::menu::Item::action(CMD_OPEN, crate::prefs::tr("Buka"), true));
+      items.push(crate::menu::Item::action(CMD_OPEN, crate::prefs::tr("Open"), true));
       let can_pin = it.pinned || !it.path.contains('?');
       items.push(crate::menu::Item::action(
         CMD_PIN,
-        crate::prefs::tr(if it.pinned { "Hapus dari Dock" } else { "Simpan di Dock" }),
+        crate::prefs::tr(if it.pinned { "Remove From Dock" } else { "Save to Dock" }),
         can_pin,
       ));
       if !it.pinned && !it.running() {
         items.push(crate::menu::Item::action(
           CMD_FORGET,
-          crate::prefs::tr("Hapus dari Dock"),
+          crate::prefs::tr("Remove From Dock"),
           true,
         ));
       }
       items.push(crate::menu::Item::action(
         CMD_ICON,
-        crate::prefs::tr("Ubah ikon…"),
+        crate::prefs::tr("Change Icon"),
         true,
       ));
       if custom_icons::has(&it.path) {
         items.push(crate::menu::Item::action(
           CMD_ICON_RESET,
-          crate::prefs::tr("Kembalikan ikon asli"),
+          crate::prefs::tr("Give Back Default Icon"),
           true,
         ));
       }
@@ -90,7 +90,7 @@ impl Dock {
     if info.special == Some(DOWNLOADS_KEY) {
       items.push(crate::menu::Item::action(
         CMD_STACK_FOLDER,
-        crate::prefs::tr("Buka folder Unduhan"),
+        crate::prefs::tr("Open Downloads Directory"),
         true,
       ));
       items.push(crate::menu::Item::separator());
@@ -106,13 +106,13 @@ impl Dock {
       ));
       items.push(crate::menu::Item::action(
         CMD_ICON,
-        crate::prefs::tr("Ubah ikon…"),
+        crate::prefs::tr("Change Icon…"),
         true,
       ));
       if custom_icons::has(key) {
         items.push(crate::menu::Item::action(
           CMD_ICON_RESET,
-          crate::prefs::tr("Kembalikan ikon asli"),
+          crate::prefs::tr("Back Default Icon"),
           true,
         ));
       }
@@ -122,18 +122,18 @@ impl Dock {
     if general {
       items.push(crate::menu::Item::action(
         CMD_ADD,
-        crate::prefs::tr("Tambah app ke Dock…"),
+        crate::prefs::tr("Add New App to Dock…"),
         true,
       ));
       items.push(crate::menu::Item::action(
         CMD_SETTINGS,
-        crate::prefs::tr("Pengaturan nexora…"),
+        crate::prefs::tr("Settings Nexora…"),
         true,
       ));
       items.push(crate::menu::Item::separator());
       items.push(crate::menu::Item::action(
         CMD_QUIT,
-        crate::prefs::tr("Keluar dari nexora"),
+        crate::prefs::tr("Quit From Nexora"),
         true,
       ));
     }

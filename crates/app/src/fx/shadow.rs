@@ -192,15 +192,15 @@ impl Fx {
     }
   }
   pub(super) fn hide_overlay(&mut self) {
-    if let Some(old) = self.genie.take() {
-      if let Ok(k) = self.surface.root.Children() {
-        let _ = k.Remove(&old);
-      }
+    if let Some(old) = self.genie.take()
+      && let Ok(k) = self.surface.root.Children()
+    {
+      let _ = k.Remove(&old);
     }
-    if let Some(old) = self.sprite.take() {
-      if let Ok(k) = self.surface.root.Children() {
-        let _ = k.Remove(&old);
-      }
+    if let Some(old) = self.sprite.take()
+      && let Ok(k) = self.surface.root.Children()
+    {
+      let _ = k.Remove(&old);
     }
     unsafe {
       let _ = ShowWindow(self.hwnd, SW_HIDE);

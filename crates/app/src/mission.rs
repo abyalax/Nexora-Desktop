@@ -67,7 +67,7 @@ fn with_mc<R>(f: impl FnOnce(&mut Mc) -> R) -> Option<R> {
 
 fn recolor(b: &Bitmap, rgb: [u8; 3]) -> Vec<u8> {
   let mut out = b.bgra.clone();
-  for px in out.chunks_exact_mut(4) {
+  for px in out.as_chunks_mut::<4>().0 {
     let a = px[3] as u32;
     px[0] = (rgb[2] as u32 * a / 255) as u8;
     px[1] = (rgb[1] as u32 * a / 255) as u8;
@@ -425,10 +425,10 @@ impl Mc {
       return;
     }
     self.hover = i;
-    if let Some(old) = self.label.take() {
-      if let Ok(k) = self.popup.content.Children() {
-        let _ = k.Remove(&old);
-      }
+    if let Some(old) = self.label.take()
+      && let Ok(k) = self.popup.content.Children()
+    {
+      let _ = k.Remove(&old);
     }
     if let (Some(idx), true) = (i, self.done) {
       let (r, title) = (self.tiles[idx].to, self.tiles[idx].title.clone());

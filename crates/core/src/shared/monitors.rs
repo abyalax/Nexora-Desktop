@@ -17,10 +17,10 @@ pub struct Monitor<'a> {
 /// (or the first one when none is flagged primary). Returns `None` only when no monitor is connected.
 pub fn pick(monitors: &[Monitor<'_>], wanted: &str) -> Option<usize> {
   let wanted = wanted.trim();
-  if !wanted.is_empty() {
-    if let Some(i) = monitors.iter().position(|m| m.id.eq_ignore_ascii_case(wanted)) {
-      return Some(i);
-    }
+  if !wanted.is_empty()
+    && let Some(i) = monitors.iter().position(|m| m.id.eq_ignore_ascii_case(wanted))
+  {
+    return Some(i);
   }
   monitors
     .iter()

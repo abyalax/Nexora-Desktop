@@ -289,10 +289,10 @@ pub fn to_text(kinds: &[Kind]) -> String {
 pub fn from_text(s: &str) -> Vec<Kind> {
   let mut v: Vec<Kind> = Vec::new();
   for part in s.split(',') {
-    if let Some(k) = Kind::parse(part.split(':').next().unwrap_or("")) {
-      if !v.contains(&k) {
-        v.push(k);
-      }
+    if let Some(k) = Kind::parse(part.split(':').next().unwrap_or(""))
+      && !v.contains(&k)
+    {
+      v.push(k);
     }
   }
   if v.is_empty() { default_layout() } else { v }
@@ -314,10 +314,10 @@ pub fn from_text_sized(s: &str) -> (Vec<Kind>, std::collections::HashMap<Kind, S
   let mut sizes = std::collections::HashMap::new();
   for part in s.split(',') {
     let mut it = part.split(':');
-    if let (Some(k), Some(sz)) = (it.next().and_then(Kind::parse), it.next().and_then(Size::parse)) {
-      if k.resizable() {
-        sizes.insert(k, sz);
-      }
+    if let (Some(k), Some(sz)) = (it.next().and_then(Kind::parse), it.next().and_then(Size::parse))
+      && k.resizable()
+    {
+      sizes.insert(k, sz);
     }
   }
   (kinds, sizes)

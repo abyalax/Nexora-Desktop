@@ -95,7 +95,7 @@ pub fn list() -> (Vec<String>, usize) {
   let _ = KEY;
   let mut names = Vec::new();
   let mut idx = 0;
-  for (i, c) in ids.chunks_exact(16).enumerate() {
+  for (i, c) in ids.as_chunks::<16>().0.iter().enumerate() {
     let g = guid_text(c);
     if cur.as_deref().map(|b| b.len() >= 16 && &b[..16] == c).unwrap_or(false) {
       idx = i;

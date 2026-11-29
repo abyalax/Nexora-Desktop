@@ -10,7 +10,7 @@ pub struct DockSettings {
   pub behavior: Behavior,
   pub size: u8,
   pub gap: u8,
-  pub zoom: u8,
+  pub zoom: u16,
   pub margin: u8,
   pub material: Material,
   pub round: u8,

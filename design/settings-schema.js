@@ -109,8 +109,8 @@ const prefPages = [
   },
   {
     group: "Dock", name: "Look & Behavior", section: "dock", fields: [
-      ["range", "Icon size", "iconSize", 32, 72, 1], ["select", "Icon effect", "iconEffect", ["None", "Scaling", "Select", "Illumination", "Scaling and light", "Select and light"]],
-      ["range", "Icon magnification", "iconMagnification", 1, 2.5, .05], ["range", "Icon light intensity", "iconLightIntensity", 0, 100, 1], ["range", "Icon background light intensity", "iconBackgroundLight", 0, 100, 1], ["color", "Icon background light color", "iconBackgroundColor"],
+      ["range", "Icon size", "iconSize", 5, 72, 1], ["select", "Icon effect", "iconEffect", ["None", "Scaling", "Select", "Illumination", "Scaling and light", "Select and light"]],
+      ["range", "Icon magnification", "iconMagnification", 1, 5, .05], ["range", "Icon light intensity", "iconLightIntensity", 0, 100, 1], ["range", "Icon background light intensity", "iconBackgroundLight", 0, 100, 1], ["color", "Icon background light color", "iconBackgroundColor"],
       ["range", "Distance between icons", "iconSpacing", 0, 48, 1], ["range", "Dock distance from screen edge", "edgeDistance", 0, 60, 1], ["select", "Position on screen", "position", ["left", "bottom", "right", "top"]], ["select", "Display on screen", "display", ["Primary display", "All displays", "Display 1", "Display 2"]]
     ]
   },

@@ -152,11 +152,8 @@ pub fn show(comp: &Compositor, which: Which, anchor: Anchor, dpi: f32) {
     if n.radios.is_none() {
       n.radios = Some(radio::spawn(post(h, WM_RADIO)));
     } else {
-      match &n.radios {
-        Some(r) => {
-          let _ = r.commands.send(radio::Cmd::Refresh);
-        }
-        _ => {}
+      if let Some(r) = &n.radios {
+        let _ = r.commands.send(radio::Cmd::Refresh);
       }
     }
     match which {
@@ -237,12 +234,12 @@ impl Net {
         Some((name, b)) if n.connected || n.ssid == *name => Some(b * 20),
         _ => None,
       };
-      if let Some(sig) = want {
-        if n.signal != sig || !n.connected {
-          n.signal = sig;
-          n.connected = true;
-          changed = true;
-        }
+      if let Some(sig) = want
+        && (n.signal != sig || !n.connected)
+      {
+        n.signal = sig;
+        n.connected = true;
+        changed = true;
       }
     }
     if changed {
@@ -532,15 +529,17 @@ unsafe extern "system" fn proc(h: HWND, m: u32, wp: WPARAM, lp: LPARAM) -> LRESU
               n.radio = s;
             }
           }
-          if before.wifi != Some(true) && n.radio.wifi == Some(true) {
-            if let Some(s) = &n.scanner {
-              let _ = s.commands.send(wifi::Cmd::Scan);
-            }
+          if before.wifi != Some(true)
+            && n.radio.wifi == Some(true)
+            && let Some(s) = &n.scanner
+          {
+            let _ = s.commands.send(wifi::Cmd::Scan);
           }
-          if n.radio.bluetooth == Some(true) && before.bluetooth != Some(true) {
-            if let Some(w) = &n.watcher {
-              let _ = w.commands.send(bt::Cmd::Refresh);
-            }
+          if n.radio.bluetooth == Some(true)
+            && before.bluetooth != Some(true)
+            && let Some(w) = &n.watcher
+          {
+            let _ = w.commands.send(bt::Cmd::Refresh);
           }
           if n.open.is_some() {
             n.render();

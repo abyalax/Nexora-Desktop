@@ -126,6 +126,13 @@ pub fn run_command(code: usize) {
   match Command::from_code(code) {
     Some(Command::Toggle(mode)) => toggle_mode(mode),
     Some(Command::Quit) => unsafe { PostQuitMessage(0) },
+    Some(Command::ReloadSettings) => {
+      prefs::reload();
+      with_spot(|s| {
+        s.update_geometry();
+        s.render();
+      });
+    }
     None => log::line("spotlight", &format!("perintah tidak dikenal: {code}")),
   }
 }

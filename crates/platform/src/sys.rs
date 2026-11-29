@@ -65,14 +65,12 @@ pub fn accent_color() -> Option<[u8; 3]> {
 }
 
 pub fn screen_size() -> (i32, i32) {
-  if let Some(p) = std::env::var_os("NACRE_SCREEN_FILE") {
-    if let Ok(text) = std::fs::read_to_string(p) {
-      if let Some((w, h)) = text.trim().split_once('x') {
-        if let (Ok(w), Ok(h)) = (w.parse(), h.parse()) {
-          return (w, h);
-        }
-      }
-    }
+  if let Some(p) = std::env::var_os("NACRE_SCREEN_FILE")
+    && let Ok(text) = std::fs::read_to_string(p)
+    && let Some((w, h)) = text.trim().split_once('x')
+    && let (Ok(w), Ok(h)) = (w.parse(), h.parse())
+  {
+    return (w, h);
   }
   unsafe {
     (

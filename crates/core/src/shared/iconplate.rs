@@ -21,7 +21,7 @@ pub fn is_rounded_square(bgra: &[u8], n: u32) -> bool {
     && solid(n - 1 - q, n - 2 - e)
     && solid(e + 1, q)
     && solid(e + 1, n - 1 - q);
-  let filled = bgra.chunks_exact(4).filter(|p| p[3] > 128).count() as f32 / (n * n) as f32;
+  let filled = bgra.as_chunks::<4>().0.iter().filter(|p| p[3] > 128).count() as f32 / (n * n) as f32;
   edges && quarters && filled > 0.80
 }
 
@@ -179,7 +179,7 @@ pub fn style_icon_v(bgra: &[u8], style: crate::settings::IconStyle, tint_index: 
     return out;
   }
   let tint = TINTS[(tint_index as usize).min(TINTS.len() - 1)];
-  for px in out.chunks_exact_mut(4) {
+  for px in out.as_chunks_mut::<4>().0 {
     let a = px[3] as u32;
     if a == 0 {
       continue;

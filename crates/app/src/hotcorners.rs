@@ -115,12 +115,12 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> 
         apply();
         LRESULT(0)
       }
-      m if (ENTER_BASE..ENTER_BASE + 8).contains(&m) && (m - ENTER_BASE) % 2 == 0 => {
+      m if (ENTER_BASE..ENTER_BASE + 8).contains(&m) && (m - ENTER_BASE).is_multiple_of(2) => {
         let i = ((m - ENTER_BASE) / 2) as usize;
         SetTimer(Some(hwnd), T_DWELL + i, 250, None);
         LRESULT(0)
       }
-      m if (LEAVE_BASE..LEAVE_BASE + 8).contains(&m) && (m - LEAVE_BASE) % 2 == 0 => {
+      m if (LEAVE_BASE..LEAVE_BASE + 8).contains(&m) && (m - LEAVE_BASE).is_multiple_of(2) => {
         let i = ((m - LEAVE_BASE) / 2) as usize;
         let _ = KillTimer(Some(hwnd), T_DWELL + i);
         LRESULT(0)

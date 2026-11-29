@@ -107,10 +107,10 @@ pub fn clean(title: &str, artist: &str) -> (String, String) {
     }
   }
   for sep in [" - ", " – "] {
-    if let Some((left, right)) = title.split_once(sep) {
-      if is_noise(right) {
-        title = left.trim().to_string();
-      }
+    if let Some((left, right)) = title.split_once(sep)
+      && is_noise(right)
+    {
+      title = left.trim().to_string();
     }
   }
   (title, artist)

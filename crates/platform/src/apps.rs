@@ -49,14 +49,14 @@ fn load() -> Vec<App> {
           CoTaskMemFree(Some(p.0 as *const _));
           s
         });
-        if let (Some(name), Some(rel)) = (name, rel) {
-          if !name.trim().is_empty() {
-            out.push(App {
-              name,
-              path: format!("shell:AppsFolder\\{rel}"),
-              origin: Origin::StartMenu,
-            });
-          }
+        if let (Some(name), Some(rel)) = (name, rel)
+          && !name.trim().is_empty()
+        {
+          out.push(App {
+            name,
+            path: format!("shell:AppsFolder\\{rel}"),
+            origin: Origin::StartMenu,
+          });
         }
       }
     }
@@ -86,14 +86,14 @@ fn load() -> Vec<App> {
           CoTaskMemFree(Some(p.0 as *const _));
           s
         });
-        if let (Some(name), Some(rel)) = (name, rel) {
-          if !name.trim().is_empty() {
-            out.push(App {
-              name,
-              path: format!("shell:AppsFolder\\{rel}"),
-              origin: Origin::Desktop,
-            });
-          }
+        if let (Some(name), Some(rel)) = (name, rel)
+          && !name.trim().is_empty()
+        {
+          out.push(App {
+            name,
+            path: format!("shell:AppsFolder\\{rel}"),
+            origin: Origin::Desktop,
+          });
         }
       }
     }

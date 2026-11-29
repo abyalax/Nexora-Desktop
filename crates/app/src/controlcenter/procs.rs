@@ -275,10 +275,10 @@ pub(super) unsafe extern "system" fn panel_proc(hwnd: HWND, msg: u32, wp: WPARAM
             Some(p) => (p.slider.take(), p.drag),
             None => (None, None),
           };
-          if let (Some(i), Some(p)) = (slider, c.panel.as_ref()) {
-            if let Some(m) = p.mods.get(i) {
-              raindrop(&c.comp, &m.thumb, false);
-            }
+          if let (Some(i), Some(p)) = (slider, c.panel.as_ref())
+            && let Some(m) = p.mods.get(i)
+          {
+            raindrop(&c.comp, &m.thumb, false);
           }
           if slider.is_some() || drag.is_some() {
             let _ = ReleaseCapture();

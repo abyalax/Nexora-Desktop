@@ -120,7 +120,7 @@ fn time_text(n: When, f: TimeFormat) -> String {
   match f {
     TimeFormat::H24 => format!("{:02}.{:02}", n.hour, n.minute),
     TimeFormat::H12 => {
-      let h12 = if n.hour % 12 == 0 { 12 } else { n.hour % 12 };
+      let h12 = if n.hour.is_multiple_of(12) { 12 } else { n.hour % 12 };
       let ap = if n.hour < 12 { "AM" } else { "PM" };
       format!("{h12}:{:02} {ap}", n.minute)
     }

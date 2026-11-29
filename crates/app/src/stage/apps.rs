@@ -156,7 +156,7 @@ pub(super) fn title_surface(
   let tw = (tw + 2).min(maxw.max(8));
   let bmp = render(&name, &style, tw, th)?;
   let mut data = bmp.bgra.clone();
-  for p in data.chunks_exact_mut(4) {
+  for p in data.as_chunks_mut::<4>().0 {
     let a = p[3] as u32;
     p[0] = (255 * a / 255) as u8;
     p[1] = (255 * a / 255) as u8;

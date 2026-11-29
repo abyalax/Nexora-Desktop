@@ -58,10 +58,9 @@ fn local_file(dir: &Path, t: &Track) -> Option<String> {
       p.file_name()
         .and_then(|n| n.to_str())
         .is_some_and(|n| n.to_lowercase() == *w)
-    }) {
-      if let Ok(s) = std::fs::read_to_string(p) {
-        return Some(s);
-      }
+    }) && let Ok(s) = std::fs::read_to_string(p)
+    {
+      return Some(s);
     }
   }
   None
@@ -85,10 +84,10 @@ fn finish(status: impl Fn() -> Option<i32>, cancel: impl Fn(), limit: Duration) 
 
 fn http_get(url: &str) -> Option<(i32, String)> {
   let client = HttpClient::new().ok()?;
-  if let Ok(h) = client.DefaultRequestHeaders() {
-    if let Ok(ua) = h.UserAgent() {
-      let _ = ua.TryParseAdd(&HSTRING::from(concat!("nexora/", env!("CARGO_PKG_VERSION"))));
-    }
+  if let Ok(h) = client.DefaultRequestHeaders()
+    && let Ok(ua) = h.UserAgent()
+  {
+    let _ = ua.TryParseAdd(&HSTRING::from(concat!("nexora/", env!("CARGO_PKG_VERSION"))));
   }
   let op = client.GetAsync(&Uri::CreateUri(&HSTRING::from(url)).ok()?).ok()?;
   if !finish(|| op.Status().ok().map(|s| s.0), || drop(op.Cancel()), TIMEOUT) {

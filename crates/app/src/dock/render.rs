@@ -159,15 +159,15 @@ impl Dock {
     let show_labels = crate::prefs::get().extra.dock_show_labels;
     if show_labels {
       for (i, entry) in self.entries.iter().enumerate() {
-        if let nexora_core::dock::entries::Entry::App(idx) = entry {
-          if let Some(it) = self.items.get(*idx) {
-            let text = {
-              let f = nexora_platform::wins::names::friendly(&it.path);
-              if f.is_empty() { it.name.clone() } else { f }
-            };
-            if let Ok(label) = self.create_label(&text) {
-              self.labels.insert(i, label);
-            }
+        if let nexora_core::dock::entries::Entry::App(idx) = entry
+          && let Some(it) = self.items.get(*idx)
+        {
+          let text = {
+            let f = nexora_platform::wins::names::friendly(&it.path);
+            if f.is_empty() { it.name.clone() } else { f }
+          };
+          if let Ok(label) = self.create_label(&text) {
+            self.labels.insert(i, label);
           }
         }
       }
@@ -272,12 +272,12 @@ impl Dock {
       return;
     }
     self.k_on = on;
-    if let Ok(v) = f32_ref(if on { 1.0 } else { 0.0 }) {
-      if self.k_anim.SetFinalValue(&v).is_ok() {
-        let o: Result<CompositionObject, _> = self.props.cast();
-        if let Ok(o) = o {
-          let _ = o.StartAnimation(&HSTRING::from("k"), &self.k_anim);
-        }
+    if let Ok(v) = f32_ref(if on { 1.0 } else { 0.0 })
+      && self.k_anim.SetFinalValue(&v).is_ok()
+    {
+      let o: Result<CompositionObject, _> = self.props.cast();
+      if let Ok(o) = o {
+        let _ = o.StartAnimation(&HSTRING::from("k"), &self.k_anim);
       }
     }
   }

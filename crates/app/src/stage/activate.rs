@@ -174,12 +174,11 @@ impl St {
       }
     }
     for app in &ch.show {
-      if let Some((p, _)) = self.parked.iter().find(|(_, a)| a == app) {
-        if let Some(shot) = snapshot::capture(p.hwnd, 2) {
-          if !blank(&shot.bmp) || !self.shots.contains_key(app) {
-            self.shots.insert(app.clone(), shot.bmp);
-          }
-        }
+      if let Some((p, _)) = self.parked.iter().find(|(_, a)| a == app)
+        && let Some(shot) = snapshot::capture(p.hwnd, 2)
+        && (!blank(&shot.bmp) || !self.shots.contains_key(app))
+      {
+        self.shots.insert(app.clone(), shot.bmp);
       }
     }
     for app in &ch.park {
@@ -194,10 +193,10 @@ impl St {
         if !stem.is_empty() {
           let key = app.clone();
           nexora_platform::media::pause_app(stem, move |ids| {
-            if !ids.is_empty() {
-              if let Ok(mut g) = PAUSED.lock() {
-                g.push((key, ids));
-              }
+            if !ids.is_empty()
+              && let Ok(mut g) = PAUSED.lock()
+            {
+              g.push((key, ids));
             }
           });
         }

@@ -24,10 +24,10 @@ pub(super) fn hold_parked(p: Option<Parked>) {
 
 pub(super) fn release_parked() {
   let p = OPEN_PARKED.lock().unwrap_or_else(|e| e.into_inner()).take();
-  if let Some(p) = p {
-    if park::is_parked(p.hwnd) {
-      park::unpark(&p);
-    }
+  if let Some(p) = p
+    && park::is_parked(p.hwnd)
+  {
+    park::unpark(&p);
   }
   let _ = std::fs::remove_file(open_file());
 }
@@ -171,18 +171,19 @@ impl Fx {
         SetTimer(Some(self.hwnd), T_CAPTURE, 350, None);
       },
       tracker::EV_MINIMIZE_START => {
-        if let Some(s) = &self.snap {
-          if s.hwnd == h && self.pending_restore.is_none() {
-            let (surface, rect) = (s.surface.clone(), s.rect);
-            crate::dock::reveal_for(START_DELAY + Kind::Minimize.ms() + 450);
-            let icon = self.icon_rect(h);
-            let keep = s.clone();
-            self.play(surface, rect, icon, Kind::Minimize);
-            self.parked.retain(|p| p.hwnd != h);
-            self.parked.push(keep);
-            if self.parked.len() > 2 {
-              self.parked.remove(0);
-            }
+        if let Some(s) = &self.snap
+          && s.hwnd == h
+          && self.pending_restore.is_none()
+        {
+          let (surface, rect) = (s.surface.clone(), s.rect);
+          crate::dock::reveal_for(START_DELAY + Kind::Minimize.ms() + 450);
+          let icon = self.icon_rect(h);
+          let keep = s.clone();
+          self.play(surface, rect, icon, Kind::Minimize);
+          self.parked.retain(|p| p.hwnd != h);
+          self.parked.push(keep);
+          if self.parked.len() > 2 {
+            self.parked.remove(0);
           }
         }
       }
@@ -193,14 +194,15 @@ impl Fx {
           self.opening = None;
           hold_parked(None);
         }
-        if let Some(s) = &self.snap {
-          if s.hwnd == h && !focus::is_alive(h) {
-            let (surface, rect) = (s.surface.clone(), s.rect);
-            self.play(surface, rect, rect, Kind::Close);
-            self.snap = None;
-            if self.current == h {
-              self.current = 0;
-            }
+        if let Some(s) = &self.snap
+          && s.hwnd == h
+          && !focus::is_alive(h)
+        {
+          let (surface, rect) = (s.surface.clone(), s.rect);
+          self.play(surface, rect, rect, Kind::Close);
+          self.snap = None;
+          if self.current == h {
+            self.current = 0;
           }
         }
       }

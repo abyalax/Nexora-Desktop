@@ -75,7 +75,7 @@ impl Spot {
       &label,
       t.0 + 52.0 * d,
       cy,
-      (21.0 * d).round() as i32,
+      (16.0 * d).round() as i32,
       400,
       fg,
       0.5,
@@ -212,12 +212,11 @@ impl Spot {
     }
     let has_more = matches!(self.mode, Mode::Apps | Mode::Files | Mode::Clipboard);
     if self.mode == Mode::Search {
-      if let Some(row) = self.rows.get(self.sel).cloned() {
-        if matches!(row.kind, RKind::App | RKind::File) {
-          if let Some(s) = self.icon_surface(&row.path, (64.0 * d) as i32) {
-            self.sprite(&body, &s, w - 52.0 * d, cy - 16.0 * d, 32.0 * d, 32.0 * d, 1.0);
-          }
-        }
+      if let Some(row) = self.rows.get(self.sel).cloned()
+        && matches!(row.kind, RKind::App | RKind::File)
+        && let Some(s) = self.icon_surface(&row.path, (64.0 * d) as i32)
+      {
+        self.sprite(&body, &s, w - 52.0 * d, cy - 16.0 * d, 32.0 * d, 32.0 * d, 1.0);
       }
     } else if has_more {
       let r: Rect = (w - 46.0 * d, cy - 14.0 * d, 28.0 * d, 28.0 * d);

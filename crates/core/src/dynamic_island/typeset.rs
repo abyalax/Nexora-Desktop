@@ -24,10 +24,10 @@ pub fn wrap(text: &str, max: f32, max_lines: usize, measure: impl Fn(&str) -> f3
     if !cur.is_empty() {
       lines.push(cur);
     }
-  } else if i < words.len() || !cur.is_empty() {
-    if let Some(last) = lines.last_mut() {
-      last.push('\u{2026}');
-    }
+  } else if (i < words.len() || !cur.is_empty())
+    && let Some(last) = lines.last_mut()
+  {
+    last.push('\u{2026}');
   }
   lines
 }

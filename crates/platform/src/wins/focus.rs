@@ -34,10 +34,10 @@ pub fn activate(target: isize, dock: isize) -> bool {
     }
 
     let mut fg = GetForegroundWindow();
-    if fg.0 as isize == dock {
-      if let Some(last) = super::tracker::last_focused_except(dock, is_alive) {
-        fg = h(last);
-      }
+    if fg.0 as isize == dock
+      && let Some(last) = super::tracker::last_focused_except(dock, is_alive)
+    {
+      fg = h(last);
     }
     let is_front = fg == hwnd || GetAncestor(fg, GA_ROOTOWNER) == hwnd;
     if is_front && IsWindowVisible(hwnd).as_bool() && !IsIconic(hwnd).as_bool() {

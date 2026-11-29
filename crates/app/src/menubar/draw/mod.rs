@@ -384,11 +384,7 @@ impl Bar {
         SEARCH => self.draw_glyph("\u{E721}", cx, 13.0, 0.95),
         STAGEI => self.draw_glyph("\u{E8A0}", cx, 13.0, 0.95),
         WIFI => self.draw_wifi(cx),
-        BATT => {
-          if !self.shadow {
-            self.draw_battery(p.x, p.w)
-          }
-        }
+        BATT if !self.shadow => self.draw_battery(p.x, p.w),
         _ => {}
       }
     }

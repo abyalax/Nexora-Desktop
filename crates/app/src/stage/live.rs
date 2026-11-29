@@ -45,10 +45,10 @@ impl St {
     };
     for sl in &strip.slots {
       for (a, br) in &sl.brushes {
-        if let Some(c) = self.live.get(a) {
-          if c.has_frame {
-            let _ = br.SetSurface(&c.surface);
-          }
+        if let Some(c) = self.live.get(a)
+          && c.has_frame
+        {
+          let _ = br.SetSurface(&c.surface);
         }
       }
     }
@@ -122,17 +122,17 @@ impl St {
         continue;
       };
       let mut done = false;
-      if same_shape {
-        if let (Some(strip), Ok(surf)) = (
+      if same_shape
+        && let (Some(strip), Ok(surf)) = (
           self.strip.as_ref(),
           gfx.surface_from_bgra(shot.bmp.w, shot.bmp.h, &shot.bmp.bgra),
-        ) {
-          for sl in &strip.slots {
-            for (a, br) in &sl.brushes {
-              if *a == app {
-                let _ = br.SetSurface(&surf);
-                done = true;
-              }
+        )
+      {
+        for sl in &strip.slots {
+          for (a, br) in &sl.brushes {
+            if *a == app {
+              let _ = br.SetSurface(&surf);
+              done = true;
             }
           }
         }

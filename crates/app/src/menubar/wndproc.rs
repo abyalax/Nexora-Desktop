@@ -27,10 +27,11 @@ pub(super) unsafe extern "system" fn bar_proc(hwnd: HWND, msg: u32, wp: WPARAM, 
           let id = b.id_at(x);
           if id != b.hover {
             b.hover = id;
-            if let (Some(open), Some(new)) = (b.open, id) {
-              if new != open && Bar::has_menu(new) {
-                b.open_menu(new);
-              }
+            if let (Some(open), Some(new)) = (b.open, id)
+              && new != open
+              && Bar::has_menu(new)
+            {
+              b.open_menu(new);
             }
             b.update_capsule();
           }

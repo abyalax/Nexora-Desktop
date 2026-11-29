@@ -71,9 +71,9 @@ impl Win {
   }
   pub(super) fn spec(id: u8) -> (f32, f32, &'static str) {
     match id {
-      4 => (32.0, 72.0, " dp"),
+      4 => (5.0, 72.0, " dp"),
       5 => (0.0, 48.0, " dp"),
-      6 => (100.0, 250.0, "%"),
+      6 => (100.0, 500.0, "%"),
       7 => (0.0, 60.0, " dp"),
       8 => (70.0, 260.0, " dp"),
       9 => (0.0, 60.0, " dp"),
@@ -190,6 +190,7 @@ impl Win {
     if let Some(scale) = scale {
       let value = scale.position_to_value(position).clamp(0.0, u16::MAX as f32) as u16;
       prefs::update_with(save, |s| match id {
+        6 => s.dock_zoom = value,
         23 => s.extra.dock_activation_delay = value,
         25 => s.extra.preview_delay = value,
         26 => s.ui_scale = value as u8,
@@ -198,19 +199,19 @@ impl Win {
       return;
     }
     let (min, max, _) = Self::spec(id);
-    let v = (min + position * (max - min)).round() as u8;
+    let v = (min + position * (max - min)).round();
     prefs::update_with(save, |s| match id {
-      0 => s.blur = v,
-      1 => s.transparency = v,
-      2 => s.dock_round = v,
-      3 => s.notch_round = v,
-      4 => s.dock_size = v,
-      5 => s.dock_gap = v,
-      6 => s.dock_zoom = v,
-      8 => s.stage_size = v,
-      9 => s.stage_gap = v,
-      10 => s.stage_count = v,
-      11 => s.stage_speed = v,
+      0 => s.blur = v as u8,
+      1 => s.transparency = v as u8,
+      2 => s.dock_round = v as u8,
+      3 => s.notch_round = v as u8,
+      4 => s.dock_size = v as u8,
+      5 => s.dock_gap = v as u8,
+      7 => s.dock_margin = v as u8,
+      8 => s.stage_size = v as u8,
+      9 => s.stage_gap = v as u8,
+      10 => s.stage_count = v as u8,
+      11 => s.stage_speed = v as u8,
       12 => s.extra.font_scale = ((v as f32 / 100.0) * 75.0 + 75.0).round() as u16,
       13 => s.extra.screen_brightness = v as u16,
       14 => s.extra.night_light_intensity = v as u16,
@@ -250,7 +251,7 @@ impl Win {
       48 => s.extra.finder_transparency = v as u16,
       49 => s.extra.wallpaper_tint = v as u16,
       50 => s.extra.launchpad_blur = v as u16,
-      _ => s.dock_margin = v,
+      _ => {}
     });
   }
 }

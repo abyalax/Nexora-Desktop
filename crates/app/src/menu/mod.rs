@@ -367,16 +367,16 @@ impl Menu {
         rb.Children()?.InsertAtTop(&s)?;
         rx -= 6.0 * d;
       }
-      if !it.accel.is_empty() {
-        if let Some((s, aw, ah)) = tex(&it.accel, &style)? {
-          s.SetOffset(Vector3 {
-            X: w - pad - 12.0 * d - aw,
-            Y: ry + (rh - ah) / 2.0,
-            Z: 0.0,
-          })?;
-          s.SetOpacity(if it.enabled { 0.55 } else { 0.3 })?;
-          rb.Children()?.InsertAtTop(&s)?;
-        }
+      if !it.accel.is_empty()
+        && let Some((s, aw, ah)) = tex(&it.accel, &style)?
+      {
+        s.SetOffset(Vector3 {
+          X: w - pad - 12.0 * d - aw,
+          Y: ry + (rh - ah) / 2.0,
+          Z: 0.0,
+        })?;
+        s.SetOpacity(if it.enabled { 0.55 } else { 0.3 })?;
+        rb.Children()?.InsertAtTop(&s)?;
       }
     }
     let (wi, hi) = (w.ceil() as i32, h.ceil() as i32);

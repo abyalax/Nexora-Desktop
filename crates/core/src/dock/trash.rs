@@ -83,10 +83,8 @@ fn sample(u: f32, v: f32, full: bool) -> Option<[f32; 4]> {
   if rim && !mouth && front {
     return Some([250.0, 251.0, 253.0, 250.0]);
   }
-  if full {
-    if let Some(l) = paper(u, v) {
-      return Some([l, l, l * 1.01, 255.0]);
-    }
+  if full && let Some(l) = paper(u, v) {
+    return Some([l, l, l * 1.01, 255.0]);
   }
   if mouth {
     let t = ((v - (TOP - MOUTH.1)) / (2.0 * MOUTH.1)).clamp(0.0, 1.0);

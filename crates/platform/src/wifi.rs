@@ -149,11 +149,11 @@ fn read(h: HANDLE) -> Scan {
       .collect();
   }
   scan.networks = merge(raw);
-  if let Some((name, bars)) = &live {
-    if let Some(n) = scan.networks.iter_mut().find(|n| n.connected || n.ssid == *name) {
-      n.connected = true;
-      n.signal = n.signal.max(bars * 20);
-    }
+  if let Some((name, bars)) = &live
+    && let Some(n) = scan.networks.iter_mut().find(|n| n.connected || n.ssid == *name)
+  {
+    n.connected = true;
+    n.signal = n.signal.max(bars * 20);
   }
   scan.current = scan
     .networks

@@ -51,10 +51,10 @@ fn package_parts(seg: &str) -> Option<(&str, &str, &str)> {
 }
 
 fn stable_segment(seg: &str) -> String {
-  if let Some(v) = seg.strip_prefix("app-") {
-    if is_version(v) || v.chars().all(|c| c.is_ascii_digit()) && !v.is_empty() {
-      return "app-*".to_string();
-    }
+  if let Some(v) = seg.strip_prefix("app-")
+    && (is_version(v) || v.chars().all(|c| c.is_ascii_digit()) && !v.is_empty())
+  {
+    return "app-*".to_string();
   }
   match package_parts(seg) {
     Some((name, resource, publisher)) => format!("{name}__{resource}__{publisher}"),
@@ -91,10 +91,10 @@ pub fn name_from_path(path: &str) -> String {
     _ => file,
   };
   for suffix in [".Root", ".Desktop", ".App", ".Win32", ".x64"] {
-    if let Some(base) = stem.strip_suffix(suffix) {
-      if !base.is_empty() {
-        return base.to_string();
-      }
+    if let Some(base) = stem.strip_suffix(suffix)
+      && !base.is_empty()
+    {
+      return base.to_string();
     }
   }
   stem.to_string()

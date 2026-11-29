@@ -130,6 +130,8 @@ pub fn update_with(save: bool, f: impl FnOnce(&mut Settings)) {
     if let Err(e) = std::fs::write(file(), s.serialize()) {
       log::line("prefs", &format!("simpan gagal: {e}"));
     }
+    // Tell Quick Search to reload settings (it runs in a separate process)
+    crate::search_client::reload_settings();
   }
   broadcast();
 }
@@ -267,6 +269,11 @@ pub fn search_anim_multiplier() -> f32 {
     4 => 1.5,
     _ => 1.0,
   }
+}
+
+pub fn search_scale() -> f32 {
+  let s = get();
+  s.extra.search_scale.clamp(50, 200) as f32 / 100.0
 }
 
 pub fn tr(src: &'static str) -> &'static str {

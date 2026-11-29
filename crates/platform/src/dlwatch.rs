@@ -350,7 +350,7 @@ pub fn spawn(notify: impl Fn() + Send + 'static) -> Watch {
         steam_checked = Some(Instant::now());
       }
       if let Some(st) = &steam_info {
-        if tick % 2 == 0 {
+        if tick.is_multiple_of(2) {
           for m in &st.manifests {
             let Ok(acf) = std::fs::read_to_string(m) else {
               continue;
@@ -377,44 +377,44 @@ pub fn spawn(notify: impl Fn() + Send + 'static) -> Watch {
       }
 
       let mut seen = Vec::new();
-      if let Some(dir) = downloads_dir() {
-        if let Ok(rd) = std::fs::read_dir(&dir) {
-          for e in rd.flatten().take(4000) {
-            let name = e.file_name().to_string_lossy().to_string();
-            let Some(suffix) = partial_suffix(&name) else {
-              continue;
+      if let Some(dir) = downloads_dir()
+        && let Ok(rd) = std::fs::read_dir(&dir)
+      {
+        for e in rd.flatten().take(4000) {
+          let name = e.file_name().to_string_lossy().to_string();
+          let Some(suffix) = partial_suffix(&name) else {
+            continue;
+          };
+          let path = e.path();
+          let Ok(md) = std::fs::metadata(&path) else {
+            continue;
+          };
+          let size = md.len();
+          let part = parts.entry(path.clone()).or_insert(Part {
+            size,
+            changed: Instant::now(),
+            writer: None,
+            tries: 0,
+          });
+          if part.size != size {
+            part.size = size;
+            part.changed = Instant::now();
+          }
+          if part.writer.is_none() && part.tries < 3 {
+            part.tries += 1;
+            part.writer = writer_of(&path);
+          }
+          seen.push(path.clone());
+          if part.changed.elapsed() < STALL {
+            let shown = name[..name.len() - suffix.len()].to_string();
+            let d = Download {
+              source: Source::Browser,
+              app: part.writer.clone().unwrap_or_default(),
+              name: shown,
+              percent: None,
+              bytes: size,
             };
-            let path = e.path();
-            let Ok(md) = std::fs::metadata(&path) else {
-              continue;
-            };
-            let size = md.len();
-            let part = parts.entry(path.clone()).or_insert(Part {
-              size,
-              changed: Instant::now(),
-              writer: None,
-              tries: 0,
-            });
-            if part.size != size {
-              part.size = size;
-              part.changed = Instant::now();
-            }
-            if part.writer.is_none() && part.tries < 3 {
-              part.tries += 1;
-              part.writer = writer_of(&path);
-            }
-            seen.push(path.clone());
-            if part.changed.elapsed() < STALL {
-              let shown = name[..name.len() - suffix.len()].to_string();
-              let d = Download {
-                source: Source::Browser,
-                app: part.writer.clone().unwrap_or_default(),
-                name: shown,
-                percent: None,
-                bytes: size,
-              };
-              active.push((format!("file:{}", path.display()), d));
-            }
+            active.push((format!("file:{}", path.display()), d));
           }
         }
       }
@@ -424,20 +424,21 @@ pub fn spawn(notify: impl Fn() + Send + 'static) -> Watch {
         let key = format!("file:{}", p.display());
         let s = p.to_string_lossy().to_string();
         let final_path = partial_suffix(&s).map(|suf| PathBuf::from(&s[..s.len() - suf.len()]));
-        if let (Some(fp), Some(part)) = (final_path, part) {
-          if fp.exists() && prev.contains_key(&key) {
-            let size = std::fs::metadata(&fp).map(|m| m.len()).unwrap_or(part.size);
-            finished = Some(Download {
-              source: Source::Browser,
-              app: part.writer.unwrap_or_default(),
-              name: fp
-                .file_name()
-                .map(|n| n.to_string_lossy().to_string())
-                .unwrap_or_default(),
-              percent: Some(100.0),
-              bytes: size,
-            });
-          }
+        if let (Some(fp), Some(part)) = (final_path, part)
+          && fp.exists()
+          && prev.contains_key(&key)
+        {
+          let size = std::fs::metadata(&fp).map(|m| m.len()).unwrap_or(part.size);
+          finished = Some(Download {
+            source: Source::Browser,
+            app: part.writer.unwrap_or_default(),
+            name: fp
+              .file_name()
+              .map(|n| n.to_string_lossy().to_string())
+              .unwrap_or_default(),
+            percent: Some(100.0),
+            bytes: size,
+          });
         }
       }
       for (k, d) in &prev {

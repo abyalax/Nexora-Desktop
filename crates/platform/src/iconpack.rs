@@ -100,11 +100,12 @@ fn scan(dir: &Path) -> HashMap<String, PathBuf> {
         let p = e.path();
         if md.is_dir() {
           next.push(p);
-        } else if md.is_file() && md.len() <= MAX_BYTES && p.extension().is_some_and(|x| x.eq_ignore_ascii_case("png"))
+        } else if md.is_file()
+          && md.len() <= MAX_BYTES
+          && p.extension().is_some_and(|x| x.eq_ignore_ascii_case("png"))
+          && let Some(stem) = p.file_stem().and_then(|s| s.to_str())
         {
-          if let Some(stem) = p.file_stem().and_then(|s| s.to_str()) {
-            out.entry(stem.to_lowercase()).or_insert(p);
-          }
+          out.entry(stem.to_lowercase()).or_insert(p);
         }
       }
     }

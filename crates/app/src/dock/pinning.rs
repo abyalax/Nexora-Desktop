@@ -15,22 +15,20 @@ impl Dock {
           p.path = it.path.clone();
           changed = true;
         }
-      } else if !std::path::Path::new(&it.path).exists() {
-        if let Some(family) = package_family(&it.path) {
-          let prefix = format!("shell:appsfolder\\{}!", family.to_lowercase());
-          if let Some(app) = nexora_platform::apps::snapshot()
-            .into_iter()
-            .find(|a| a.path.to_lowercase().starts_with(&prefix))
-          {
-            it.path = app.path;
-          }
+      } else if !std::path::Path::new(&it.path).exists()
+        && let Some(family) = package_family(&it.path)
+      {
+        let prefix = format!("shell:appsfolder\\{}!", family.to_lowercase());
+        if let Some(app) = nexora_platform::apps::snapshot()
+          .into_iter()
+          .find(|a| a.path.to_lowercase().starts_with(&prefix))
+        {
+          it.path = app.path;
         }
       }
     }
-    if changed {
-      if let Err(e) = pins::save(&self.pins_path, &self.pins) {
-        log::line("pins", &format!("simpan gagal: {e}"));
-      }
+    if changed && let Err(e) = pins::save(&self.pins_path, &self.pins) {
+      log::line("pins", &format!("simpan gagal: {e}"));
     }
   }
 
@@ -38,10 +36,10 @@ impl Dock {
     if !crate::prefs::get().recent_apps {
       return;
     }
-    if recents::track(&mut self.recents, items) {
-      if let Err(e) = pins::save(&self.recents_path, &self.recents) {
-        log::line("recents", &format!("simpan gagal: {e}"));
-      }
+    if recents::track(&mut self.recents, items)
+      && let Err(e) = pins::save(&self.recents_path, &self.recents)
+    {
+      log::line("recents", &format!("simpan gagal: {e}"));
     }
   }
 

@@ -12,7 +12,7 @@ pub fn xy(lp: LPARAM) -> (f32, f32) {
 
 pub unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
   unsafe {
-    let target = HWND(super::render::TARGET.load(std::sync::atomic::Ordering::Relaxed) as isize as *mut _);
+    let target = HWND(super::render::TARGET.load(std::sync::atomic::Ordering::Relaxed) as *mut _);
     match m {
       WM_MOUSEACTIVATE => LRESULT(MA_NOACTIVATE as isize),
       WM_MOUSEMOVE => {
@@ -36,10 +36,10 @@ pub unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRE
       }
       WM_MOUSELEAVE => {
         LIVE.with(|c| {
-          if let Some(live) = c.borrow_mut().as_mut() {
-            if live.hover.is_some() {
-              set_hover(live, None);
-            }
+          if let Some(live) = c.borrow_mut().as_mut()
+            && live.hover.is_some()
+          {
+            set_hover(live, None);
           }
         });
         LRESULT(0)

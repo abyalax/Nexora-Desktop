@@ -111,12 +111,12 @@ unsafe extern "system" fn each(hwnd: HWND, lparam: LPARAM) -> BOOL {
     if ex & WS_EX_TOOLWINDOW.0 != 0 && !app_window {
       return BOOL(1);
     }
-    if !app_window {
-      if let Ok(owner) = GetWindow(hwnd, GW_OWNER) {
-        if !owner.0.is_null() && IsWindowVisible(owner).as_bool() {
-          return BOOL(1);
-        }
-      }
+    if !app_window
+      && let Ok(owner) = GetWindow(hwnd, GW_OWNER)
+      && !owner.0.is_null()
+      && IsWindowVisible(owner).as_bool()
+    {
+      return BOOL(1);
     }
     let mut pid = 0u32;
     GetWindowThreadProcessId(hwnd, Some(&mut pid));

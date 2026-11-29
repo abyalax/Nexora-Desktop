@@ -1,9 +1,25 @@
 use super::*;
 use super::{spring, union};
+use windows_numerics::Vector2;
 
 impl Spot {
   pub(super) fn look(&self) -> nexora_core::settings::Look {
     prefs::look(prefs::Role::Dock)
+  }
+
+  pub(super) fn update_geometry(&mut self) {
+    let g = geo(self.dpi, self.screen);
+    self.geo = g;
+    let _ = self.popup.set_rect(g.win.0, g.win.1, g.win.2, g.win.3);
+    let idle: Rect = ((g.gw - g.ws) / 2.0, 0.0, g.ws, g.h);
+    let _ = self.popup.panel.set_rect(idle.0, idle.1, idle.2, idle.3);
+    let _ = self.popup.panel.set_radius(g.h / 2.0);
+    let _ = self.popup.content.SetSize(Vector2 {
+      X: g.win.2 as f32,
+      Y: g.win.3 as f32,
+    });
+    self.cur = idle;
+    self.set_region(idle);
   }
 
   pub(super) fn idle_rect(&self) -> Rect {

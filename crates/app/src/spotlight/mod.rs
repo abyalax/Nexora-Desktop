@@ -195,7 +195,8 @@ struct Geo {
 }
 
 fn geo(dpi: f32, screen: (i32, i32)) -> Geo {
-  let d = dpi;
+  let scale = crate::prefs::search_scale();
+  let d = dpi * scale;
   let (sw, sh) = (screen.0 as f32, screen.1 as f32);
   let h = (54.0 * d).round();
   let btn = h;

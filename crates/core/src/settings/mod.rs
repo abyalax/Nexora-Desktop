@@ -64,7 +64,7 @@ pub struct Settings {
   pub autostart: bool,
   pub dock_size: u8,
   pub dock_gap: u8,
-  pub dock_zoom: u8,
+  pub dock_zoom: u16,
   pub dock_margin: u8,
   pub anim: bool,
   pub refraction: bool,
@@ -296,6 +296,8 @@ dock_zoom=5
 dock_margin=900",
     );
     assert_eq!((s.dock_size, s.dock_zoom, s.dock_margin), (72, 100, 60));
+    let s = Settings::parse("dock_size=0");
+    assert_eq!(s.dock_size, 5);
   }
 
   #[test]

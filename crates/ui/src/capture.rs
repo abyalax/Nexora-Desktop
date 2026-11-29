@@ -73,7 +73,7 @@ pub fn screenshot_png(rect: (i32, i32, i32, i32)) -> std::io::Result<Vec<u8>> {
       return Err(std::io::Error::last_os_error());
     }
     let mut rgba = pixels;
-    for p in rgba.chunks_exact_mut(4) {
+    for p in rgba.as_chunks_mut::<4>().0 {
       p.swap(0, 2);
       p[3] = 255;
     }

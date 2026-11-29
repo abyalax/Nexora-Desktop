@@ -13,7 +13,7 @@ pub fn xy_y(lp: LPARAM) -> f32 {
 
 pub unsafe extern "system" fn bar_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
   unsafe {
-    let ctl = HWND(CTL.load(Ordering::Relaxed) as isize as *mut _);
+    let ctl = HWND(CTL.load(Ordering::Relaxed) as *mut _);
     let idx = GetWindowLongPtrW(h, GWLP_USERDATA) as usize;
     let post = |kind: usize, y: f32| {
       let _ = PostMessageW(

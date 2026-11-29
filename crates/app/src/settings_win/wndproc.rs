@@ -117,19 +117,23 @@ pub(super) unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: 
         let ch = wp.0 as u32;
         with_win(|w| {
           if w.edit.is_some() {
-            if ch >= 32 && ch != 127 && w.edit_buf.chars().count() < 60 {
-              if let Some(c) = char::from_u32(ch) {
-                w.edit_buf.push(c);
-                w.render();
-              }
+            if ch >= 32
+              && ch != 127
+              && w.edit_buf.chars().count() < 60
+              && let Some(c) = char::from_u32(ch)
+            {
+              w.edit_buf.push(c);
+              w.render();
             }
             return;
           }
-          if w.search_focus && ch >= 32 && ch != 127 {
-            if let Some(c) = char::from_u32(ch) {
-              w.search.push(c);
-              w.render();
-            }
+          if w.search_focus
+            && ch >= 32
+            && ch != 127
+            && let Some(c) = char::from_u32(ch)
+          {
+            w.search.push(c);
+            w.render();
           }
         });
         LRESULT(0)

@@ -179,25 +179,23 @@ impl St {
           }
         }
         let mut label = None;
-        if show_titles {
-          if let Some((surf, lw, lh)) = title_surface(gfx, &g[0], (11.0 * dpi) as i32, tw as i32) {
-            let br = comp.CreateSurfaceBrushWithSurface(&surf)?;
-            br.SetStretch(CompositionStretch::None)?;
-            let v = comp.CreateSpriteVisual()?;
-            v.SetBrush(&br)?;
-            v.SetSize(Vector2 {
-              X: lw as f32,
-              Y: lh as f32,
-            })?;
-            v.SetOffset(Vector3 {
-              X: (tw - lw as f32) / 2.0,
-              Y: 0.0,
-              Z: 0.0,
-            })?;
-            v.SetOpacity(0.0)?;
-            cont.Children()?.InsertAtTop(&v)?;
-            label = Some(v);
-          }
+        if show_titles && let Some((surf, lw, lh)) = title_surface(gfx, &g[0], (11.0 * dpi) as i32, tw as i32) {
+          let br = comp.CreateSurfaceBrushWithSurface(&surf)?;
+          br.SetStretch(CompositionStretch::None)?;
+          let v = comp.CreateSpriteVisual()?;
+          v.SetBrush(&br)?;
+          v.SetSize(Vector2 {
+            X: lw as f32,
+            Y: lh as f32,
+          })?;
+          v.SetOffset(Vector3 {
+            X: (tw - lw as f32) / 2.0,
+            Y: 0.0,
+            Z: 0.0,
+          })?;
+          v.SetOpacity(0.0)?;
+          cont.Children()?.InsertAtTop(&v)?;
+          label = Some(v);
         }
         strip.popup.content.Children()?.InsertAtTop(&cont)?;
         let held = g.iter().any(|a| hold.contains(a));

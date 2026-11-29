@@ -262,6 +262,7 @@ extra_settings! {
     search_hotkey_mod: 0, 8, 1; // SRCH-01: 0=none, 1=ALT, 2=CTRL, 4=SHIFT, 8=WIN
     search_hotkey_vk: 32, 255, 32; // SRCH-02: virtual key code (32=VK_SPACE)
     search_transparency: 0, 100, 88; // SRCH-03: window transparency
+    search_scale: 50, 200, 100; // SRCH-05: UI scale percentage (50-200, default 100)
   }
   choice {
     start_method: ["none", "registry", "task"], 0; // GEN-08

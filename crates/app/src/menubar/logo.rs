@@ -158,7 +158,7 @@ pub fn template(b: Bitmap, rgb: [u8; 3]) -> Bitmap {
   let mut seen = 0u32;
   let mut gray = 0u32;
   let mut opaque = true;
-  for p in b.bgra.chunks_exact(4) {
+  for p in b.bgra.as_chunks::<4>().0 {
     let (r, g, bl, a) = unmul(p);
     if a < 250 {
       opaque = false;
@@ -182,7 +182,9 @@ pub fn template(b: Bitmap, rgb: [u8; 3]) -> Bitmap {
     };
     let diffs: Vec<i32> = b
       .bgra
-      .chunks_exact(4)
+      .as_chunks::<4>()
+      .0
+      .iter()
       .map(|p| {
         let (r, g, bl, _) = unmul(p);
         (lum(r, g, bl) - bg).abs()
@@ -191,7 +193,7 @@ pub fn template(b: Bitmap, rgb: [u8; 3]) -> Bitmap {
     let peak = diffs.iter().copied().max().unwrap_or(0).max(1);
     diffs.iter().map(|d| (*d as u32 * 255 / peak as u32).min(255)).collect()
   } else {
-    b.bgra.chunks_exact(4).map(|p| p[3] as u32).collect()
+    b.bgra.as_chunks::<4>().0.iter().map(|p| p[3] as u32).collect()
   };
   let mut out = vec![0u8; b.bgra.len()];
   for (i, a) in alpha.iter().enumerate() {

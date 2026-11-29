@@ -83,14 +83,14 @@ impl Stage {
 
   pub fn remove_from_stage(&mut self, app: &str) -> Change {
     let mut ch = Change::default();
-    if self.current.len() > 1 {
-      if let Some(i) = self.current.iter().position(|a| a == app) {
-        let a = self.current.remove(i);
-        ch.park.push(a.clone());
-        let dropped = self.push_front_group(vec![a]);
-        ch.park.retain(|p| !dropped.contains(p));
-        ch.show.extend(dropped);
-      }
+    if self.current.len() > 1
+      && let Some(i) = self.current.iter().position(|a| a == app)
+    {
+      let a = self.current.remove(i);
+      ch.park.push(a.clone());
+      let dropped = self.push_front_group(vec![a]);
+      ch.park.retain(|p| !dropped.contains(p));
+      ch.show.extend(dropped);
     }
     ch
   }

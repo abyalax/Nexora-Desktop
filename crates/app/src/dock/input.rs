@@ -213,10 +213,8 @@ impl Dock {
       let to = reorder::target_index(&centers, x);
       reorder::move_to(&mut self.pins, from, to)
     };
-    if changed {
-      if let Err(e) = pins::save(&self.pins_path, &self.pins) {
-        log::line("pins", &format!("simpan gagal: {e}"));
-      }
+    if changed && let Err(e) = pins::save(&self.pins_path, &self.pins) {
+      log::line("pins", &format!("simpan gagal: {e}"));
     }
     log::line(
       "dock",
@@ -249,10 +247,10 @@ impl Dock {
           log::line("dock", &format!("aktifkan {} hwnd={target} ok={ok}", it.name));
         } else {
           launch::open(&it.path);
-          if crate::prefs::get().extra.dock_animate_launch {
-            if let Some(v) = self.views.get(idx) {
-              let _ = v.bounce(self.icon_y);
-            }
+          if crate::prefs::get().extra.dock_animate_launch
+            && let Some(v) = self.views.get(idx)
+          {
+            let _ = v.bounce(self.icon_y);
           }
           log::line("dock", &format!("luncurkan {}", it.path));
         }
@@ -264,12 +262,11 @@ impl Dock {
   }
 
   pub(super) fn activate_target(&self, target: isize) -> bool {
-    if focus::is_minimized(target) {
-      if let Some(r) = self.icon_rect(target) {
-        if crate::fx::restore(target, r, self.hwnd.0 as isize) {
-          return true;
-        }
-      }
+    if focus::is_minimized(target)
+      && let Some(r) = self.icon_rect(target)
+      && crate::fx::restore(target, r, self.hwnd.0 as isize)
+    {
+      return true;
     }
     focus::activate(target, self.hwnd.0 as isize)
   }
@@ -291,10 +288,10 @@ impl Dock {
   }
 
   pub(super) fn on_middle_click(&mut self, x: f32) {
-    if let Some((_, Entry::App(i))) = self.entry_at(x) {
-      if let Some(it) = self.items.get(i) {
-        launch::open(&it.path);
-      }
+    if let Some((_, Entry::App(i))) = self.entry_at(x)
+      && let Some(it) = self.items.get(i)
+    {
+      launch::open(&it.path);
     }
   }
 

@@ -380,10 +380,10 @@ impl Dock {
   }
 
   pub(super) fn animate_stage(&self, y: f32) {
-    if let Ok(v) = f32_ref(y) {
-      if self.stage_anim.SetFinalValue(&v).is_ok() {
-        let _ = self.stage.StartAnimation(&HSTRING::from("Offset.Y"), &self.stage_anim);
-      }
+    if let Ok(v) = f32_ref(y)
+      && self.stage_anim.SetFinalValue(&v).is_ok()
+    {
+      let _ = self.stage.StartAnimation(&HSTRING::from("Offset.Y"), &self.stage_anim);
     }
   }
 

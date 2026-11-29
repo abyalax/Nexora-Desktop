@@ -135,10 +135,10 @@ pub(super) unsafe extern "system" fn widget_proc(hwnd: HWND, msg: u32, wp: WPARA
           let Some(dg) = m.drag.take() else { return };
           if dg.moved {
             m.drop_at(dg.idx);
-          } else if !m.edit {
-            if let Some(w) = m.list.get(dg.idx) {
-              Mgr::open_app(w.kind);
-            }
+          } else if !m.edit
+            && let Some(w) = m.list.get(dg.idx)
+          {
+            Mgr::open_app(w.kind);
           }
         });
         LRESULT(0)

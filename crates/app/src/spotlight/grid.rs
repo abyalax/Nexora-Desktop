@@ -118,8 +118,8 @@ impl Spot {
             Some((s, tw, th)) => {
               self.sprite(area, &s, cx - tw / 2.0, iy + (icon - th) / 2.0, tw, th, 1.0);
             }
-            _ => match self.icon_surface(&row.path, (icon * 1.2) as i32) {
-              Some(s) => {
+            _ => {
+              if let Some(s) = self.icon_surface(&row.path, (icon * 1.2) as i32) {
                 self.sprite(
                   area,
                   &s,
@@ -130,8 +130,7 @@ impl Spot {
                   1.0,
                 );
               }
-              _ => {}
-            },
+            }
           }
         } else {
           match self.icon_surface(&row.path, (icon * 1.6) as i32) {

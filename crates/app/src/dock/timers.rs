@@ -23,10 +23,11 @@ impl Dock {
         self.update_visibility();
       }
       TIMER_PCLOSE => {
-        if !self.state.preview_hover && !self.state.tracking {
-          if let Some(p) = self.preview.as_mut() {
-            p.hide();
-          }
+        if !self.state.preview_hover
+          && !self.state.tracking
+          && let Some(p) = self.preview.as_mut()
+        {
+          p.hide();
         }
         self.update_visibility();
       }

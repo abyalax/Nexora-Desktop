@@ -230,16 +230,16 @@ impl Notch {
       &mut self.regions,
       &mut self.live_vis,
     );
-    if let Some(r) = self.hover_act.and_then(|a| self.regions.iter().find(|r| r.action == a)) {
-      if let Some(v) = &r.vis {
-        let k = hover_scale(r.action);
-        let _ = v.SetCenterPoint(Vector3 {
-          X: r.x + r.w / 2.0,
-          Y: r.y + r.h / 2.0,
-          Z: 0.0,
-        });
-        let _ = v.SetScale(Vector3 { X: k, Y: k, Z: 1.0 });
-      }
+    if let Some(r) = self.hover_act.and_then(|a| self.regions.iter().find(|r| r.action == a))
+      && let Some(v) = &r.vis
+    {
+      let k = hover_scale(r.action);
+      let _ = v.SetCenterPoint(Vector3 {
+        X: r.x + r.w / 2.0,
+        Y: r.y + r.h / 2.0,
+        Z: 0.0,
+      });
+      let _ = v.SetScale(Vector3 { X: k, Y: k, Z: 1.0 });
     }
     self.sync_visualizer();
     self.sync_progress();

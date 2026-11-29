@@ -129,14 +129,12 @@ impl Notch {
         }
         timer(self.hwnd, T_MINUTE, nexora_platform::time::ms_to_next_minute());
       }
-      T_HIDEWIN => {
-        if !self.shown {
-          unsafe {
-            let _ = ShowWindow(self.hwnd, SW_HIDE);
-          }
-          if let Some(sh) = &self.shadow {
-            sh.set_visible(false);
-          }
+      T_HIDEWIN if !self.shown => {
+        unsafe {
+          let _ = ShowWindow(self.hwnd, SW_HIDE);
+        }
+        if let Some(sh) = &self.shadow {
+          sh.set_visible(false);
         }
       }
       _ => {}

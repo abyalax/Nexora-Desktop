@@ -51,10 +51,10 @@ impl Spot {
         if p.is_empty() {
           continue;
         }
-        if let Some(i) = self.apps.iter().position(|a| key(&a.path) == p) {
-          if !out.contains(&i) {
-            out.push(i);
-          }
+        if let Some(i) = self.apps.iter().position(|a| key(&a.path) == p)
+          && !out.contains(&i)
+        {
+          out.push(i);
         }
         if out.len() >= COLS {
           return out;
@@ -80,15 +80,15 @@ impl Spot {
           return;
         }
         let f = self.filter;
-        if f.is_none() {
-          if let Some(v) = search::eval(&q) {
-            self.rows.push(Row {
-              kind: RKind::Calc,
-              title: format!("= {}", search::format_number(v)),
-              sub: prefs::tr("Hasil kalkulator").to_string(),
-              path: String::new(),
-            });
-          }
+        if f.is_none()
+          && let Some(v) = search::eval(&q)
+        {
+          self.rows.push(Row {
+            kind: RKind::Calc,
+            title: format!("= {}", search::format_number(v)),
+            sub: prefs::tr("Hasil kalkulator").to_string(),
+            path: String::new(),
+          });
         }
         if f.is_none() || f == Some(Filter::Apps) {
           for i in search::rank(&q, &self.names, if f.is_some() { 8 } else { 5 }) {

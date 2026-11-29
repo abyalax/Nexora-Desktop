@@ -112,3 +112,8 @@ pub fn ask_main(action: MainAction) {
     None => log::line("quicksearch", "nexora.exe tidak berjalan; aksi dilewati"),
   }
 }
+
+/// Main app: tell Quick Search to reload settings from settings.cfg.
+pub fn reload_settings() {
+  let _ = post_to_search(Command::ReloadSettings);
+}

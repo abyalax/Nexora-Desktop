@@ -56,7 +56,7 @@ fn tray_icon() -> HICON {
   unsafe {
     let hi = GetModuleHandleW(None).map(|h| HINSTANCE(h.0)).ok();
     let (cx, cy) = (GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON));
-    match LoadImageW(hi, PCWSTR(1 as *const u16), IMAGE_ICON, cx, cy, LR_SHARED) {
+    match LoadImageW(hi, PCWSTR(std::ptr::dangling::<u16>()), IMAGE_ICON, cx, cy, LR_SHARED) {
       Ok(h) if !h.is_invalid() => HICON(h.0),
       _ => LoadIconW(None, IDI_APPLICATION).unwrap_or_default(),
     }
@@ -137,7 +137,7 @@ pub fn set_taskbar_hidden(on: bool) {
       .iter()
       .find(|monitor| monitor.primary)
       .map_or("", |monitor| monitor.id.as_str());
-    let scope = nexora_core::window_management::taskbar::Scope::from_index(prefs::get().extra.taskbar_scope as u8);
+    let scope = nexora_core::window_management::taskbar::Scope::from_index(prefs::get().extra.taskbar_scope);
     let hidden_monitor_ids = nexora_core::window_management::taskbar::to_hide(scope, &domain_displays, dock_monitor)
       .into_iter()
       .filter_map(|index| displays.get(index).map(|monitor| monitor.id.clone()))

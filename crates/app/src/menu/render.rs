@@ -37,7 +37,7 @@ thread_local! {
 
 pub fn tint(src: &[u8], rgb: [u8; 3]) -> Vec<u8> {
   let mut out = src.to_vec();
-  for px in out.chunks_exact_mut(4) {
+  for px in out.as_chunks_mut::<4>().0 {
     let a = px[3] as u32;
     px[0] = (rgb[2] as u32 * a / 255) as u8;
     px[1] = (rgb[1] as u32 * a / 255) as u8;
@@ -62,10 +62,10 @@ pub fn set_hover(live: &mut Live, hit: Option<usize>) {
     Y: live.rows[i].0 + live.rows[i].1 / 2.0,
     Z: 0.0,
   };
-  if let (Some(comp), Some(old)) = (&comp, live.hover) {
-    if let Some(b) = live.boxes.get(old) {
-      let _ = crate::motion::hover_pop(comp, b, row_center(old), 1.0);
-    }
+  if let (Some(comp), Some(old)) = (&comp, live.hover)
+    && let Some(b) = live.boxes.get(old)
+  {
+    let _ = crate::motion::hover_pop(comp, b, row_center(old), 1.0);
   }
   if let (Some(comp), Some(new)) = (&comp, hit) {
     let k = crate::motion::fit_pop(crate::motion::HOVER_ROW, live.size.0 / 2.0 - live.pad, live.pad);
@@ -93,20 +93,20 @@ pub fn set_hover(live: &mut Live, hit: Option<usize>) {
         X: live.size.0 - 2.0 * live.pad,
         Y: *rh,
       });
-      if let Ok(comp) = live.highlight.Compositor() {
-        if let (Ok(g), Ok(clip)) = (comp.CreateRoundedRectangleGeometry(), comp.CreateGeometricClip()) {
-          let r = match live.hl_max {
-            Some(m) => (*rh / 2.0).min(m),
-            None => (*rh / 3.0).clamp(6.0, 9.0),
-          };
-          let _ = g.SetSize(Vector2 {
-            X: live.size.0 - 2.0 * live.pad,
-            Y: *rh,
-          });
-          let _ = g.SetCornerRadius(Vector2 { X: r, Y: r });
-          let _ = clip.SetGeometry(&g);
-          let _ = live.highlight.SetClip(&clip);
-        }
+      if let Ok(comp) = live.highlight.Compositor()
+        && let (Ok(g), Ok(clip)) = (comp.CreateRoundedRectangleGeometry(), comp.CreateGeometricClip())
+      {
+        let r = match live.hl_max {
+          Some(m) => (*rh / 2.0).min(m),
+          None => (*rh / 3.0).clamp(6.0, 9.0),
+        };
+        let _ = g.SetSize(Vector2 {
+          X: live.size.0 - 2.0 * live.pad,
+          Y: *rh,
+        });
+        let _ = g.SetCornerRadius(Vector2 { X: r, Y: r });
+        let _ = clip.SetGeometry(&g);
+        let _ = live.highlight.SetClip(&clip);
       }
       let _ = live.highlight.SetOpacity(1.0);
     }

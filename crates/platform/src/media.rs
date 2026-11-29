@@ -343,21 +343,20 @@ pub fn pause_app(exe_stem: String, done: impl FnOnce(Vec<String>) + Send + 'stat
     if let Some(m) = GlobalSystemMediaTransportControlsSessionManager::RequestAsync()
       .ok()
       .and_then(|o| o.join().ok())
+      && let Ok(list) = m.GetSessions()
     {
-      if let Ok(list) = m.GetSessions() {
-        for s in list {
-          let id = s.SourceAppUserModelId().map(|h| h.to_string()).unwrap_or_default();
-          if !id.to_ascii_lowercase().contains(&exe_stem) {
-            continue;
-          }
-          let playing = s
-            .GetPlaybackInfo()
-            .and_then(|i| i.PlaybackStatus())
-            .map(|p| p == GlobalSystemMediaTransportControlsSessionPlaybackStatus::Playing)
-            .unwrap_or(false);
-          if playing && s.TryPauseAsync().and_then(|o| o.join()).unwrap_or(false) {
-            paused.push(id);
-          }
+      for s in list {
+        let id = s.SourceAppUserModelId().map(|h| h.to_string()).unwrap_or_default();
+        if !id.to_ascii_lowercase().contains(&exe_stem) {
+          continue;
+        }
+        let playing = s
+          .GetPlaybackInfo()
+          .and_then(|i| i.PlaybackStatus())
+          .map(|p| p == GlobalSystemMediaTransportControlsSessionPlaybackStatus::Playing)
+          .unwrap_or(false);
+        if playing && s.TryPauseAsync().and_then(|o| o.join()).unwrap_or(false) {
+          paused.push(id);
         }
       }
     }
@@ -376,13 +375,12 @@ pub fn resume_ids(ids: Vec<String>) {
     if let Some(m) = GlobalSystemMediaTransportControlsSessionManager::RequestAsync()
       .ok()
       .and_then(|o| o.join().ok())
+      && let Ok(list) = m.GetSessions()
     {
-      if let Ok(list) = m.GetSessions() {
-        for s in list {
-          let id = s.SourceAppUserModelId().map(|h| h.to_string()).unwrap_or_default();
-          if ids.contains(&id) {
-            let _ = s.TryPlayAsync().and_then(|o| o.join());
-          }
+      for s in list {
+        let id = s.SourceAppUserModelId().map(|h| h.to_string()).unwrap_or_default();
+        if ids.contains(&id) {
+          let _ = s.TryPlayAsync().and_then(|o| o.join());
         }
       }
     }
