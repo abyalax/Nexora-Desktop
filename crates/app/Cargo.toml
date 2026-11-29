@@ -3,6 +3,7 @@ name = "nexora-app"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
+default-run = "nexora"
 license = "PolyForm-Noncommercial-1.0.0"
 
 [features]
@@ -11,6 +12,10 @@ agent-debug = []
 [[bin]]
 name = "nexora"
 path = "src/main.rs"
+
+[[bin]]
+name = "nexora-search"
+path = "src/search_main.rs"
 
 [dependencies]
 nexora-core.workspace = true

@@ -18,7 +18,7 @@ impl Bar {
         crate::controlcenter::toggle(self.h);
       }
       STAGEI => prefs::update(|st| st.stage = !st.stage),
-      SEARCH => crate::spotlight::toggle(),
+      SEARCH => crate::search_client::toggle(),
       WIFI => {
         if let Some((x, _)) = self.rect_of(WIFI) {
           crate::netmenu::show(

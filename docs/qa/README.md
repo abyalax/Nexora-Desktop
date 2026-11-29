@@ -18,6 +18,7 @@ recovery check). Create the file in the same PR that wires the behavior; fill th
 | `qa-03-footprint.md`         | QA-03              | M7        |
 | `qa-04-agent-control.md`     | Agent runtime smoke | M7        |
 | `dock-lock-drag.md`          | D-3.2              | M4        |
+| `quick-search-standalone.md` | ADR-0011           | M9        |
 | `dock-overflow-scroll.md`    | D-18               | M4        |
 | `dock-previews.md`           | D-6.2, D-6.4        | M4        |
 | `dock-minimize.md`           | D-7.5, D-7.7, D-7.8 | M4        |

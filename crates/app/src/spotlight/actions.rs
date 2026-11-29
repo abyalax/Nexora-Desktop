@@ -88,15 +88,12 @@ pub fn run_action(id: &str) {
     "screenshot" => keys::chord(&[keys::WIN, keys::SHIFT, 0x53]),
     "lock" => launch::run("rundll32.exe", "user32.dll,LockWorkStation"),
     "desktop" => keys::chord(&[keys::WIN, 0x44]),
-    "dark" => prefs::update(|s| {
-      s.theme = if s.theme == nexora_core::settings::Theme::Dark {
-        nexora_core::settings::Theme::Light
-      } else {
-        nexora_core::settings::Theme::Dark
+    // These need state that only nexora.exe owns (Mission, Stage, saved settings): ask it to run them.
+    "dark" | "stage" | "mission" => {
+      if let Some(a) = nexora_core::launchpad::quick_ipc::MainAction::from_action_id(id) {
+        crate::search_client::ask_main(a);
       }
-    }),
-    "stage" => prefs::update(|s| s.stage = !s.stage),
-    "mission" => crate::mission::toggle(),
+    }
     "calc" => launch::run("calc.exe", ""),
     "taskmgr" => launch::run("taskmgr.exe", ""),
     "settings" => launch::open("ms-settings:"),

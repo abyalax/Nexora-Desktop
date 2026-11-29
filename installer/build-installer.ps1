@@ -29,7 +29,7 @@ if (-not $NoBuild) {
   }
 }
 
-$files = @("nexora.exe", "nexora-guard.exe")
+$files = @("nexora.exe", "nexora-guard.exe", "nexora-search.exe")
 foreach ($f in $files) {
   if (-not (Test-Path (Join-Path $Source $f))) { throw "Missing $f in $Source." }
 }

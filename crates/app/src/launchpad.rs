@@ -22,7 +22,7 @@ pub fn init(_comp: &Compositor) -> windows_core::Result<()> {
 pub fn shutdown() {}
 
 pub fn toggle() {
-  crate::spotlight::toggle_mode(Mode::Apps);
+  crate::search_client::toggle_mode(Mode::Apps);
 }
 
 /// Enumerate apps for Launchpad with origin (D-8.2)

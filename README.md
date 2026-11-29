@@ -122,7 +122,7 @@ Download from the **[Releases](https://github.com/abyalax/Nexora-Desktop/release
 | File                       | Best for                                                                                                                                                          |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `nexora-Setup-0.4.0.exe`   | Most people. Per‑user install, **no administrator rights**, optional Start menu shortcut and “launch at sign‑in”, clean uninstall from _Windows Settings → Apps_. |
-| `nexora-0.4.0-win-x64.zip` | Portable. Extract anywhere and keep `nexora.exe`, `nexora-guard.exe` and the `fonts` folder **together**.                                                         |
+| `nexora-0.4.0-win-x64.zip` | Portable. Extract anywhere and keep `nexora.exe`, `nexora-guard.exe`, `nexora-search.exe` and the `fonts` folder **together**.                                                         |
 
 ### Installer
 
@@ -386,7 +386,7 @@ cargo build --release
 .\target\release\nexora.exe
 ```
 
-You get `nexora.exe` and `nexora-guard.exe` in `target\release\`.
+You get `nexora.exe`, `nexora-guard.exe` and `nexora-search.exe` in `target\release\`.
 
 > **“link.exe not found”?** Install the C++ workload above, or create a local `.cargo\config.toml` that points Cargo at `rust-lld`
 > and your MSVC / Windows SDK library folders. `.cargo/` is git‑ignored because it holds machine‑specific paths.
@@ -426,7 +426,7 @@ Useful flags: `--keep-taskbar`, `--no-dock`, `--no-island`, `--no-hud`, `--open-
 | `crates/core`                     | Pure, unit‑tested logic: Menubar state, lyrics, QR codes, Dock layout, widgets, settings, i18n, icons        |
 | `crates/platform`                 | Win32 / WinRT wrappers: windows, media, audio, Wi‑Fi, Bluetooth, downloads, icons, text, local send server |
 | `crates/ui`                       | The glass materials on `Windows.UI.Composition`, the shared graphics device and live window capture        |
-| `crates/app`                      | The `nexora` app: Dock, Menubar, Menu Bar, Quick Panel, Quick Search, Scene, Widgets, Settings               |
+| `crates/app`                      | The `nexora` app: Dock, Menubar, Menu Bar, Quick Panel, Scene, Widgets, Settings; and `nexora-search`, Quick Search as its own exe |
 | `crates/guard`                    | `nexora-guard`, the watchdog that restores the taskbar and moved windows                                   |
 | `docs/` · `installer/` · `tools/` | Indonesian user guide, installer and release script, taskbar safety test                                   |
 

@@ -40,6 +40,7 @@ Name: "startmenu"; Description: "Create a Start menu shortcut"
 [Files]
 Source: "{#SourceDir}\nexora.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\nexora-guard.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\nexora-search.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\assets\fonts\*"; DestDir: "{app}\fonts"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LICENSE.md"; DestDir: "{app}"; Flags: ignoreversion
@@ -63,6 +64,7 @@ begin
   Exec(ExpandConstant('{sys}\schtasks.exe'), '/Delete /F /TN "Nexora Desktop"', '', SW_HIDE, ewWaitUntilTerminated, rc);
   Exec(ExpandConstant('{sys}\reg.exe'), 'delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v nexora /f', '', SW_HIDE, ewWaitUntilTerminated, rc);
   Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM nexora.exe', '', SW_HIDE, ewWaitUntilTerminated, rc);
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM nexora-search.exe', '', SW_HIDE, ewWaitUntilTerminated, rc);
   Sleep(2500);
   Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM nexora-guard.exe', '', SW_HIDE, ewWaitUntilTerminated, rc);
   Sleep(300);

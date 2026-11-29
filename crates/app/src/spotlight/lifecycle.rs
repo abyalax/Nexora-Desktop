@@ -25,25 +25,7 @@ pub fn init(comp: &Compositor) -> windows_core::Result<()> {
       Some(hi),
       None,
     )?;
-    if RegisterHotKey(Some(hwnd), HOTKEY_ID, MOD_CONTROL | MOD_NOREPEAT, VK_SPACE.0 as u32).is_err() {
-      log::line(
-        "spotlight",
-        "Ctrl+Space sudah dipakai program lain; hot key tidak aktif",
-      );
-    }
-    if RegisterHotKey(
-      Some(hwnd),
-      HOTKEY_APPS,
-      MOD_CONTROL | MOD_SHIFT | MOD_NOREPEAT,
-      VK_SPACE.0 as u32,
-    )
-    .is_err()
-    {
-      log::line(
-        "spotlight",
-        "Ctrl+Shift+Space dipakai program lain; hot key Apps tidak aktif",
-      );
-    }
+    register_hotkeys(hwnd);
     let h = hwnd.0 as isize;
     CTL.with(|c| {
       *c.borrow_mut() = Some(Ctl {
@@ -60,7 +42,69 @@ pub fn init(comp: &Compositor) -> windows_core::Result<()> {
   Ok(())
 }
 
-#[allow(dead_code)]
+fn register_hotkeys(hwnd: HWND) {
+  unsafe {
+    let s = prefs::get();
+    let extra = s.extra;
+
+    let mod_flags = match extra.search_hotkey_mod {
+      0 => None,
+      1 => Some(windows::Win32::UI::Input::KeyboardAndMouse::MOD_ALT),
+      2 => Some(MOD_CONTROL),
+      4 => Some(MOD_SHIFT),
+      8 => Some(windows::Win32::UI::Input::KeyboardAndMouse::MOD_WIN),
+      _ => Some(MOD_CONTROL),
+    };
+
+    let vk = extra.search_hotkey_vk as u32;
+
+    if let Some(mods) = mod_flags {
+      if RegisterHotKey(Some(hwnd), HOTKEY_ID, mods | MOD_NOREPEAT, vk).is_err() {
+        log::line(
+          "spotlight",
+          &format!("Hot key gagal didaftarkan; mod={:?} vk={}", mods, vk),
+        );
+      }
+    } else {
+      log::line("spotlight", "Hot key disabled (mod=0)");
+    }
+
+    if RegisterHotKey(
+      Some(hwnd),
+      HOTKEY_APPS,
+      MOD_CONTROL | MOD_SHIFT | MOD_NOREPEAT,
+      VK_SPACE.0 as u32,
+    )
+    .is_err()
+    {
+      log::line(
+        "spotlight",
+        "Ctrl+Shift+Space dipakai program lain; hot key Apps tidak aktif",
+      );
+    }
+  }
+}
+
+pub fn reload_hotkeys() {
+  CTL.with(|c| {
+    if let Some(ctl) = c.borrow().as_ref() {
+      unsafe {
+        let _ = UnregisterHotKey(Some(ctl.hwnd), HOTKEY_ID);
+        let _ = UnregisterHotKey(Some(ctl.hwnd), HOTKEY_APPS);
+        register_hotkeys(ctl.hwnd);
+      }
+    }
+  });
+}
+
+pub fn init_tray() {
+  CTL.with(|c| {
+    if let Some(ctl) = c.borrow().as_ref() {
+      crate::search_tray::init(ctl.hwnd);
+    }
+  });
+}
+
 pub fn shutdown() {
   CTL.with(|c| {
     if let Some(ctl) = c.borrow().as_ref() {
@@ -70,10 +114,20 @@ pub fn shutdown() {
       }
     }
   });
+  crate::search_tray::remove();
 }
 
 pub fn toggle() {
   toggle_mode(Mode::Search)
+}
+
+/// Runs a [`Command`] sent by `nexora.exe` or by a second launch of `nexora-search.exe` (`WM_SEARCH_COMMAND`).
+pub fn run_command(code: usize) {
+  match Command::from_code(code) {
+    Some(Command::Toggle(mode)) => toggle_mode(mode),
+    Some(Command::Quit) => unsafe { PostQuitMessage(0) },
+    None => log::line("spotlight", &format!("perintah tidak dikenal: {code}")),
+  }
 }
 
 pub fn toggle_mode(mode: Mode) {
@@ -89,6 +143,9 @@ pub fn toggle_mode(mode: Mode) {
     }
     None => {}
   }
+  // Settings are saved by the Settings window in nexora.exe: pick up what changed since the last open.
+  prefs::reload();
+  clipboard::set_enabled(prefs::get().clipboard_history);
   let comp = CTL.with(|c| c.borrow().as_ref().map(|c| c.comp.clone()));
   let Some(comp) = comp else { return };
   match create(&comp, mode) {
@@ -100,7 +157,8 @@ pub fn toggle_mode(mode: Mode) {
         let root = s.popup.root().clone();
         let _ = root.SetOpacity(0.0);
         s.popup.show_active();
-        let _ = crate::motion::scalar(&s.comp, &root, "Opacity", 0.0, 1.0, 80);
+        let duration = (80.0 / prefs::search_anim_multiplier()) as u32;
+        let _ = crate::motion::scalar(&s.comp, &root, "Opacity", 0.0, 1.0, duration);
         let _ = root.SetOpacity(1.0);
       });
       let h = CTL
@@ -119,13 +177,15 @@ pub fn close() {
   if let Some(s) = s {
     finish_closing();
     let root = s.popup.root().clone();
-    let _ = crate::motion::scalar(&s.comp, &root, "Opacity", 1.0, 0.0, 90);
+    let duration = (90.0 / prefs::search_anim_multiplier()) as u32;
+    let _ = crate::motion::scalar(&s.comp, &root, "Opacity", 1.0, 0.0, duration);
     let _ = root.SetOpacity(0.0);
     CLOSING.with(|c| *c.borrow_mut() = Some(s));
     let ctl = CTL.with(|c| c.borrow().as_ref().map(|c| c.hwnd));
     if let Some(h) = ctl {
       unsafe {
-        SetTimer(Some(h), T_FINISH, 110, None);
+        let timer_duration = (110.0 / prefs::search_anim_multiplier()) as u32;
+        SetTimer(Some(h), T_FINISH, timer_duration, None);
       }
     }
   }
@@ -145,7 +205,7 @@ pub fn finish_closing() {
 
 pub(super) fn create(comp: &Compositor, mode: Mode) -> windows_core::Result<Box<Spot>> {
   let screen = sys::screen_size();
-  let glass = prefs::glass((10.0, 10.0), 27.0, prefs::Role::Dock);
+  let glass = prefs::search_glass((10.0, 10.0), 27.0);
   let mut popup = Popup::new_with(
     comp,
     w!("NexoraSpotlight"),

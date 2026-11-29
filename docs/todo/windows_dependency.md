@@ -134,3 +134,13 @@ Kabel kode ada untuk Label ikon, Menu konteks, Menu Nexora (selain Dock dan Find
 - [ ] **Launchpad** (`launchpad_custom_blur`): `launchpad.rs` tidak menggambar kaca sendiri; belum ada konsumen.
 - [ ] **Refleksi yang disematkan** dan **Warna wallpaper Finder** (`wallpaper_tint`): belum ada renderer (D-15.3, F-7).
 - [ ] kolom **border** tiap permukaan belum dipakai: arti nilainya (opasitas atau transparansi garis tepi) perlu diputuskan.
+
+## 10. Quick Search standalone (M9, ADR-0011)
+Core selesai dan diuji di Linux (`cargo test -p nexora-core`: `launchpad/quick_ipc.rs`). Kode app ditulis tanpa build
+Windows, jadi belum pernah dikompilasi atau dijalankan.
+- [ ] `cargo check --workspace` dan `cargo clippy --workspace --all-targets`: kedua bin (`nexora`, `nexora-search`) harus bersih.
+  Perhatikan `unused` di `nexora` setelah `spotlight` dilepas, dan impor di `search_main.rs`/`search_client.rs`.
+- [ ] jalankan [`qa/quick-search-standalone.md`](../qa/quick-search-standalone.md) dan catat hasilnya (11 langkah).
+- [ ] BASE-11 diulang: memori idle `nexora.exe` dan `nexora-search.exe` (dua `Compositor`), catat di `docs/bench.md`.
+- [ ] pastikan `nexora-search.exe` ikut di zip portabel dan di `installer/build-installer.ps1` (daftar `$files`).
+- [ ] panel yang sedang terbuka tidak menyegarkan pengaturan; keputusan: cukup saat dibuka lagi (ADR-0011), tinjau bila QA keberatan.

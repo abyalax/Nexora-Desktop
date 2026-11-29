@@ -12,17 +12,7 @@ pub enum Role {
 }
 
 fn suffix() -> String {
-  match std::env::var("NACRE_CONFIG_DIR") {
-    Ok(d) if !d.is_empty() => {
-      let mut h = 0xcbf29ce484222325u64;
-      for b in d.to_lowercase().bytes() {
-        h ^= b as u64;
-        h = h.wrapping_mul(0x100000001b3);
-      }
-      format!("_{h:016x}")
-    }
-    _ => String::new(),
-  }
+  crate::paths::instance_suffix()
 }
 
 pub fn acquire() -> Role {

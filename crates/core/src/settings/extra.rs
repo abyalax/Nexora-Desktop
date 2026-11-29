@@ -259,6 +259,9 @@ extra_settings! {
     dock_icon_background_light: 0, 100, 25; // DLB-05
     dock_activation_delay: 0, 1500, 150; // DAD-19 (ms)
     preview_delay: 0, 1500, 450; // DPV-03 (ms)
+    search_hotkey_mod: 0, 8, 1; // SRCH-01: 0=none, 1=ALT, 2=CTRL, 4=SHIFT, 8=WIN
+    search_hotkey_vk: 32, 255, 32; // SRCH-02: virtual key code (32=VK_SPACE)
+    search_transparency: 0, 100, 88; // SRCH-03: window transparency
   }
   choice {
     start_method: ["none", "registry", "task"], 0; // GEN-08
@@ -280,6 +283,7 @@ extra_settings! {
     finder_power_mode_battery: ["balanced", "best_performance", "best_power_efficiency"], 0; // FBA-06
     dock_icon_effect: ["none", "scaling", "select", "light", "scaling_light", "select_light"], 1; // DLB-02
     dock_hidden_effect: ["move", "fade"], 0; // DAD-14
+    search_anim_speed: ["0.5x", "0.75x", "1.0x", "1.25x", "1.5x"], 2; // SRCH-04: search window animation speed
   }
   color {
     dock_icon_background_color: 0x63c7dc; // DLB-06

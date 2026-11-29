@@ -1,0 +1,3204 @@
+[
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [13]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "13",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)\ncannot use the `?` operator in a function that returns `()`",
+		"source": "rustc",
+		"startLineNumber": 24,
+		"startColumn": 36,
+		"endLineNumber": 24,
+		"endColumn": 37,
+		"relatedInformation": [
+			{
+				"startLineNumber": 17,
+				"startColumn": 1,
+				"endLineNumber": 17,
+				"endColumn": 14,
+				"message": "this function should return `Result` or `Option` to accept `?`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 17,
+				"startColumn": 14,
+				"endLineNumber": 17,
+				"endColumn": 14,
+				"message": "consider adding return type: ` -> Result<(), Box<dyn std::error::Error>>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [16]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "16",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected `HINSTANCE`, found `HMODULE`",
+		"source": "rustc",
+		"startLineNumber": 28,
+		"startColumn": 18,
+		"endLineNumber": 28,
+		"endColumn": 20,
+		"relatedInformation": [
+			{
+				"startLineNumber": 28,
+				"startColumn": 20,
+				"endLineNumber": 28,
+				"endColumn": 20,
+				"message": "call `Into::into` on this expression to convert `HMODULE` into `windows::Win32::Foundation::HINSTANCE`: `.into()`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [18]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "18",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected `HINSTANCE`, found `HMODULE`",
+		"source": "rustc",
+		"startLineNumber": 44,
+		"startColumn": 12,
+		"endLineNumber": 44,
+		"endColumn": 14,
+		"relatedInformation": [
+			{
+				"startLineNumber": 44,
+				"startColumn": 7,
+				"endLineNumber": 44,
+				"endColumn": 11,
+				"message": "arguments to this enum variant are incorrect",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 44,
+				"startColumn": 7,
+				"endLineNumber": 44,
+				"endColumn": 15,
+				"message": "the type constructed contains `HMODULE` due to the type of the argument passed",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 606,
+				"startColumn": 5,
+				"endLineNumber": 606,
+				"endColumn": 9,
+				"message": "tuple variant defined here",
+				"resource": "/c:/Users/abya/.rustup/toolchains/1.100.1-x86_64-pc-windows-msvc/lib/rustlib/src/rust/library/core/src/option.rs"
+			},
+			{
+				"startLineNumber": 44,
+				"startColumn": 14,
+				"endLineNumber": 44,
+				"endColumn": 14,
+				"message": "call `Into::into` on this expression to convert `HMODULE` into `windows::Win32::Foundation::HINSTANCE`: `.into()`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [22]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "22",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)\ncannot use the `?` operator in a function that returns `()`",
+		"source": "rustc",
+		"startLineNumber": 46,
+		"startColumn": 6,
+		"endLineNumber": 46,
+		"endColumn": 7,
+		"relatedInformation": [
+			{
+				"startLineNumber": 17,
+				"startColumn": 1,
+				"endLineNumber": 17,
+				"endColumn": 14,
+				"message": "this function should return `Result` or `Option` to accept `?`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 17,
+				"startColumn": 14,
+				"endLineNumber": 17,
+				"endColumn": 14,
+				"message": "consider adding return type: ` -> Result<(), Box<dyn std::error::Error>>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [23]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "23",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "cannot find function, tuple struct or tuple variant `LOWORD` in this scope\nnot found in this scope",
+		"source": "rustc",
+		"startLineNumber": 66,
+		"startColumn": 16,
+		"endLineNumber": 66,
+		"endColumn": 22,
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [24]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "24",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "cannot find function, tuple struct or tuple variant `GetStockObject` in this scope\nnot found in this scope",
+		"source": "rustc",
+		"startLineNumber": 89,
+		"startColumn": 15,
+		"endLineNumber": 89,
+		"endColumn": 29,
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [0]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "0",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "cannot find value `DEFAULT_GUI_FONT` in this scope\nnot found in this scope",
+		"source": "rustc",
+		"startLineNumber": 89,
+		"startColumn": 30,
+		"endLineNumber": 89,
+		"endColumn": 46,
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [25]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "25",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected raw pointer `*mut c_void`\n          found type `isize`",
+		"source": "rustc",
+		"startLineNumber": 102,
+		"startColumn": 18,
+		"endLineNumber": 102,
+		"endColumn": 29,
+		"relatedInformation": [
+			{
+				"startLineNumber": 102,
+				"startColumn": 12,
+				"endLineNumber": 102,
+				"endColumn": 17,
+				"message": "arguments to this struct are incorrect",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 3989,
+				"startColumn": 12,
+				"endLineNumber": 3989,
+				"endColumn": 17,
+				"message": "tuple struct defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [27]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "27",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected enum `Option<windows::Win32::Foundation::HINSTANCE>`\n   found enum `Option<HMODULE>`",
+		"source": "rustc",
+		"startLineNumber": 103,
+		"startColumn": 7,
+		"endLineNumber": 103,
+		"endColumn": 34,
+		"relatedInformation": [
+			{
+				"startLineNumber": 92,
+				"startColumn": 5,
+				"endLineNumber": 92,
+				"endColumn": 20,
+				"message": "arguments to this function are incorrect",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 430,
+				"startColumn": 15,
+				"endLineNumber": 430,
+				"endColumn": 30,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [29]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "29",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected `WINDOW_STYLE`, found `i32`",
+		"source": "rustc",
+		"startLineNumber": 113,
+		"startColumn": 31,
+		"endLineNumber": 113,
+		"endColumn": 47,
+		"relatedInformation": [
+			{
+				"startLineNumber": 113,
+				"startColumn": 7,
+				"endLineNumber": 113,
+				"endColumn": 28,
+				"message": "expected because this is `WINDOW_STYLE`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [31]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "31",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected raw pointer `*mut c_void`\n          found type `isize`",
+		"source": "rustc",
+		"startLineNumber": 119,
+		"startColumn": 18,
+		"endLineNumber": 119,
+		"endColumn": 29,
+		"relatedInformation": [
+			{
+				"startLineNumber": 119,
+				"startColumn": 12,
+				"endLineNumber": 119,
+				"endColumn": 17,
+				"message": "arguments to this struct are incorrect",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 3989,
+				"startColumn": 12,
+				"endLineNumber": 3989,
+				"endColumn": 17,
+				"message": "tuple struct defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [33]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "33",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected enum `Option<windows::Win32::Foundation::HINSTANCE>`\n   found enum `Option<HMODULE>`",
+		"source": "rustc",
+		"startLineNumber": 120,
+		"startColumn": 7,
+		"endLineNumber": 120,
+		"endColumn": 34,
+		"relatedInformation": [
+			{
+				"startLineNumber": 109,
+				"startColumn": 5,
+				"endLineNumber": 109,
+				"endColumn": 20,
+				"message": "arguments to this function are incorrect",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 430,
+				"startColumn": 15,
+				"endLineNumber": 430,
+				"endColumn": 30,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [1]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "1",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "cannot find value `TBS_HORZ` in this scope\nnot found in this scope",
+		"source": "rustc",
+		"startLineNumber": 130,
+		"startColumn": 31,
+		"endLineNumber": 130,
+		"endColumn": 39,
+		"relatedInformation": [
+			{
+				"startLineNumber": 5680,
+				"startColumn": 1,
+				"endLineNumber": 5680,
+				"endColumn": 24,
+				"message": "similarly named constant `SBS_HORZ` defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 130,
+				"startColumn": 31,
+				"endLineNumber": 130,
+				"endColumn": 39,
+				"message": "a constant with a similar name exists: `SBS_HORZ`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [3]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "3",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "cannot find value `TBS_AUTOTICKS` in this scope\nnot found in this scope",
+		"source": "rustc",
+		"startLineNumber": 130,
+		"startColumn": 42,
+		"endLineNumber": 130,
+		"endColumn": 55,
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [35]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "35",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected raw pointer `*mut c_void`\n          found type `isize`",
+		"source": "rustc",
+		"startLineNumber": 136,
+		"startColumn": 18,
+		"endLineNumber": 136,
+		"endColumn": 29,
+		"relatedInformation": [
+			{
+				"startLineNumber": 136,
+				"startColumn": 12,
+				"endLineNumber": 136,
+				"endColumn": 17,
+				"message": "arguments to this struct are incorrect",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 3989,
+				"startColumn": 12,
+				"endLineNumber": 3989,
+				"endColumn": 17,
+				"message": "tuple struct defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [37]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "37",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected enum `Option<windows::Win32::Foundation::HINSTANCE>`\n   found enum `Option<HMODULE>`",
+		"source": "rustc",
+		"startLineNumber": 137,
+		"startColumn": 7,
+		"endLineNumber": 137,
+		"endColumn": 34,
+		"relatedInformation": [
+			{
+				"startLineNumber": 126,
+				"startColumn": 5,
+				"endLineNumber": 126,
+				"endColumn": 20,
+				"message": "arguments to this function are incorrect",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 430,
+				"startColumn": 15,
+				"endLineNumber": 430,
+				"endColumn": 30,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [39]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "39",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected `WINDOW_STYLE`, found `i32`",
+		"source": "rustc",
+		"startLineNumber": 147,
+		"startColumn": 31,
+		"endLineNumber": 147,
+		"endColumn": 44,
+		"relatedInformation": [
+			{
+				"startLineNumber": 147,
+				"startColumn": 7,
+				"endLineNumber": 147,
+				"endColumn": 28,
+				"message": "expected because this is `WINDOW_STYLE`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [41]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "41",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected raw pointer `*mut c_void`\n          found type `isize`",
+		"source": "rustc",
+		"startLineNumber": 153,
+		"startColumn": 18,
+		"endLineNumber": 153,
+		"endColumn": 29,
+		"relatedInformation": [
+			{
+				"startLineNumber": 153,
+				"startColumn": 12,
+				"endLineNumber": 153,
+				"endColumn": 17,
+				"message": "arguments to this struct are incorrect",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 3989,
+				"startColumn": 12,
+				"endLineNumber": 3989,
+				"endColumn": 17,
+				"message": "tuple struct defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [43]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "43",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected enum `Option<windows::Win32::Foundation::HINSTANCE>`\n   found enum `Option<HMODULE>`",
+		"source": "rustc",
+		"startLineNumber": 154,
+		"startColumn": 7,
+		"endLineNumber": 154,
+		"endColumn": 34,
+		"relatedInformation": [
+			{
+				"startLineNumber": 143,
+				"startColumn": 5,
+				"endLineNumber": 143,
+				"endColumn": 20,
+				"message": "arguments to this function are incorrect",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 430,
+				"startColumn": 15,
+				"endLineNumber": 430,
+				"endColumn": 30,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [45]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "45",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 161,
+		"startColumn": 3,
+		"endLineNumber": 161,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 161,
+				"startColumn": 16,
+				"endLineNumber": 161,
+				"endColumn": 25,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 161,
+				"startColumn": 41,
+				"endLineNumber": 161,
+				"endColumn": 50,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 161,
+				"startColumn": 52,
+				"endLineNumber": 161,
+				"endColumn": 81,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 161,
+				"startColumn": 25,
+				"endLineNumber": 161,
+				"endColumn": 25,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 161,
+				"startColumn": 41,
+				"endLineNumber": 161,
+				"endColumn": 41,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 161,
+				"startColumn": 52,
+				"endLineNumber": 161,
+				"endColumn": 52,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [52]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "52",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 162,
+		"startColumn": 3,
+		"endLineNumber": 162,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 162,
+				"startColumn": 16,
+				"endLineNumber": 162,
+				"endColumn": 25,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 162,
+				"startColumn": 41,
+				"endLineNumber": 162,
+				"endColumn": 50,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 162,
+				"startColumn": 52,
+				"endLineNumber": 162,
+				"endColumn": 80,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 162,
+				"startColumn": 25,
+				"endLineNumber": 162,
+				"endColumn": 25,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 162,
+				"startColumn": 41,
+				"endLineNumber": 162,
+				"endColumn": 41,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 162,
+				"startColumn": 52,
+				"endLineNumber": 162,
+				"endColumn": 52,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [59]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "59",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 163,
+		"startColumn": 3,
+		"endLineNumber": 163,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 163,
+				"startColumn": 16,
+				"endLineNumber": 163,
+				"endColumn": 25,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 163,
+				"startColumn": 41,
+				"endLineNumber": 163,
+				"endColumn": 50,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 163,
+				"startColumn": 52,
+				"endLineNumber": 163,
+				"endColumn": 81,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 163,
+				"startColumn": 25,
+				"endLineNumber": 163,
+				"endColumn": 25,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 163,
+				"startColumn": 41,
+				"endLineNumber": 163,
+				"endColumn": 41,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 163,
+				"startColumn": 52,
+				"endLineNumber": 163,
+				"endColumn": 52,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [66]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "66",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 164,
+		"startColumn": 3,
+		"endLineNumber": 164,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 164,
+				"startColumn": 16,
+				"endLineNumber": 164,
+				"endColumn": 25,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 164,
+				"startColumn": 41,
+				"endLineNumber": 164,
+				"endColumn": 50,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 164,
+				"startColumn": 52,
+				"endLineNumber": 164,
+				"endColumn": 82,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 164,
+				"startColumn": 25,
+				"endLineNumber": 164,
+				"endColumn": 25,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 164,
+				"startColumn": 41,
+				"endLineNumber": 164,
+				"endColumn": 41,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 164,
+				"startColumn": 52,
+				"endLineNumber": 164,
+				"endColumn": 52,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [73]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "73",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 165,
+		"startColumn": 3,
+		"endLineNumber": 165,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 165,
+				"startColumn": 16,
+				"endLineNumber": 165,
+				"endColumn": 25,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 165,
+				"startColumn": 41,
+				"endLineNumber": 165,
+				"endColumn": 50,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 165,
+				"startColumn": 52,
+				"endLineNumber": 165,
+				"endColumn": 80,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 165,
+				"startColumn": 25,
+				"endLineNumber": 165,
+				"endColumn": 25,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 165,
+				"startColumn": 41,
+				"endLineNumber": 165,
+				"endColumn": 41,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 165,
+				"startColumn": 52,
+				"endLineNumber": 165,
+				"endColumn": 52,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [80]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "80",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 169,
+		"startColumn": 3,
+		"endLineNumber": 169,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 169,
+				"startColumn": 16,
+				"endLineNumber": 169,
+				"endColumn": 24,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 169,
+				"startColumn": 40,
+				"endLineNumber": 169,
+				"endColumn": 49,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 169,
+				"startColumn": 51,
+				"endLineNumber": 169,
+				"endColumn": 81,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 169,
+				"startColumn": 24,
+				"endLineNumber": 169,
+				"endColumn": 24,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 169,
+				"startColumn": 40,
+				"endLineNumber": 169,
+				"endColumn": 40,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 169,
+				"startColumn": 51,
+				"endLineNumber": 169,
+				"endColumn": 51,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [87]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "87",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 170,
+		"startColumn": 3,
+		"endLineNumber": 170,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 170,
+				"startColumn": 16,
+				"endLineNumber": 170,
+				"endColumn": 24,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 170,
+				"startColumn": 40,
+				"endLineNumber": 170,
+				"endColumn": 49,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 170,
+				"startColumn": 51,
+				"endLineNumber": 170,
+				"endColumn": 77,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 170,
+				"startColumn": 24,
+				"endLineNumber": 170,
+				"endColumn": 24,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 170,
+				"startColumn": 40,
+				"endLineNumber": 170,
+				"endColumn": 40,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 170,
+				"startColumn": 51,
+				"endLineNumber": 170,
+				"endColumn": 51,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [94]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "94",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 171,
+		"startColumn": 3,
+		"endLineNumber": 171,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 171,
+				"startColumn": 16,
+				"endLineNumber": 171,
+				"endColumn": 24,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 171,
+				"startColumn": 40,
+				"endLineNumber": 171,
+				"endColumn": 49,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 171,
+				"startColumn": 51,
+				"endLineNumber": 171,
+				"endColumn": 77,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 171,
+				"startColumn": 24,
+				"endLineNumber": 171,
+				"endColumn": 24,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 171,
+				"startColumn": 40,
+				"endLineNumber": 171,
+				"endColumn": 40,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 171,
+				"startColumn": 51,
+				"endLineNumber": 171,
+				"endColumn": 51,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [101]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "101",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 172,
+		"startColumn": 3,
+		"endLineNumber": 172,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 172,
+				"startColumn": 16,
+				"endLineNumber": 172,
+				"endColumn": 24,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 172,
+				"startColumn": 40,
+				"endLineNumber": 172,
+				"endColumn": 49,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 172,
+				"startColumn": 51,
+				"endLineNumber": 172,
+				"endColumn": 82,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 172,
+				"startColumn": 24,
+				"endLineNumber": 172,
+				"endColumn": 24,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 172,
+				"startColumn": 40,
+				"endLineNumber": 172,
+				"endColumn": 40,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 172,
+				"startColumn": 51,
+				"endLineNumber": 172,
+				"endColumn": 51,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [109]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "109",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 176,
+		"startColumn": 3,
+		"endLineNumber": 176,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 176,
+				"startColumn": 16,
+				"endLineNumber": 176,
+				"endColumn": 28,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 176,
+				"startColumn": 44,
+				"endLineNumber": 176,
+				"endColumn": 53,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 176,
+				"startColumn": 55,
+				"endLineNumber": 176,
+				"endColumn": 88,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 176,
+				"startColumn": 28,
+				"endLineNumber": 176,
+				"endColumn": 28,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 176,
+				"startColumn": 44,
+				"endLineNumber": 176,
+				"endColumn": 44,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 176,
+				"startColumn": 55,
+				"endLineNumber": 176,
+				"endColumn": 55,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [4]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "4",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "cannot find value `TBM_SETRANGE` in this scope\nnot found in this scope",
+		"source": "rustc",
+		"startLineNumber": 176,
+		"startColumn": 30,
+		"endLineNumber": 176,
+		"endColumn": 42,
+		"relatedInformation": [
+			{
+				"startLineNumber": 5676,
+				"startColumn": 1,
+				"endLineNumber": 5676,
+				"endColumn": 28,
+				"message": "similarly named constant `SBM_SETRANGE` defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 176,
+				"startColumn": 30,
+				"endLineNumber": 176,
+				"endColumn": 42,
+				"message": "a constant with a similar name exists: `SBM_SETRANGE`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [108]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "108",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "cannot find function, tuple struct or tuple variant `MAKELONG` in this scope\nnot found in this scope",
+		"source": "rustc",
+		"startLineNumber": 176,
+		"startColumn": 62,
+		"endLineNumber": 176,
+		"endColumn": 70,
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [116]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "116",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 177,
+		"startColumn": 3,
+		"endLineNumber": 177,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 177,
+				"startColumn": 16,
+				"endLineNumber": 177,
+				"endColumn": 28,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 177,
+				"startColumn": 46,
+				"endLineNumber": 177,
+				"endColumn": 56,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 177,
+				"startColumn": 58,
+				"endLineNumber": 177,
+				"endColumn": 67,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 177,
+				"startColumn": 28,
+				"endLineNumber": 177,
+				"endColumn": 28,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 177,
+				"startColumn": 46,
+				"endLineNumber": 177,
+				"endColumn": 46,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 177,
+				"startColumn": 58,
+				"endLineNumber": 177,
+				"endColumn": 58,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [6]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "6",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "cannot find value `TBM_SETTICFREQ` in this scope\nnot found in this scope",
+		"source": "rustc",
+		"startLineNumber": 177,
+		"startColumn": 30,
+		"endLineNumber": 177,
+		"endColumn": 44,
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [123]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "123",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 181,
+		"startColumn": 3,
+		"endLineNumber": 181,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 181,
+				"startColumn": 16,
+				"endLineNumber": 181,
+				"endColumn": 26,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 181,
+				"startColumn": 42,
+				"endLineNumber": 181,
+				"endColumn": 51,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 181,
+				"startColumn": 53,
+				"endLineNumber": 181,
+				"endColumn": 82,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 181,
+				"startColumn": 26,
+				"endLineNumber": 181,
+				"endColumn": 26,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 181,
+				"startColumn": 42,
+				"endLineNumber": 181,
+				"endColumn": 42,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 181,
+				"startColumn": 53,
+				"endLineNumber": 181,
+				"endColumn": 53,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [130]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "130",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 182,
+		"startColumn": 3,
+		"endLineNumber": 182,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 182,
+				"startColumn": 16,
+				"endLineNumber": 182,
+				"endColumn": 26,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 182,
+				"startColumn": 42,
+				"endLineNumber": 182,
+				"endColumn": 51,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 182,
+				"startColumn": 53,
+				"endLineNumber": 182,
+				"endColumn": 83,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 182,
+				"startColumn": 26,
+				"endLineNumber": 182,
+				"endColumn": 26,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 182,
+				"startColumn": 42,
+				"endLineNumber": 182,
+				"endColumn": 42,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 182,
+				"startColumn": 53,
+				"endLineNumber": 182,
+				"endColumn": 53,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [137]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "137",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 183,
+		"startColumn": 3,
+		"endLineNumber": 183,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 183,
+				"startColumn": 16,
+				"endLineNumber": 183,
+				"endColumn": 26,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 183,
+				"startColumn": 42,
+				"endLineNumber": 183,
+				"endColumn": 51,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 183,
+				"startColumn": 53,
+				"endLineNumber": 183,
+				"endColumn": 82,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 183,
+				"startColumn": 26,
+				"endLineNumber": 183,
+				"endColumn": 26,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 183,
+				"startColumn": 42,
+				"endLineNumber": 183,
+				"endColumn": 42,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 183,
+				"startColumn": 53,
+				"endLineNumber": 183,
+				"endColumn": 53,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [144]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "144",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 184,
+		"startColumn": 3,
+		"endLineNumber": 184,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 184,
+				"startColumn": 16,
+				"endLineNumber": 184,
+				"endColumn": 26,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 184,
+				"startColumn": 42,
+				"endLineNumber": 184,
+				"endColumn": 51,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 184,
+				"startColumn": 53,
+				"endLineNumber": 184,
+				"endColumn": 83,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 184,
+				"startColumn": 26,
+				"endLineNumber": 184,
+				"endColumn": 26,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 184,
+				"startColumn": 42,
+				"endLineNumber": 184,
+				"endColumn": 42,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 184,
+				"startColumn": 53,
+				"endLineNumber": 184,
+				"endColumn": 53,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [151]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "151",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 185,
+		"startColumn": 3,
+		"endLineNumber": 185,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 185,
+				"startColumn": 16,
+				"endLineNumber": 185,
+				"endColumn": 26,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 185,
+				"startColumn": 42,
+				"endLineNumber": 185,
+				"endColumn": 51,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 185,
+				"startColumn": 53,
+				"endLineNumber": 185,
+				"endColumn": 82,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 185,
+				"startColumn": 26,
+				"endLineNumber": 185,
+				"endColumn": 26,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 185,
+				"startColumn": 42,
+				"endLineNumber": 185,
+				"endColumn": 42,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 185,
+				"startColumn": 53,
+				"endLineNumber": 185,
+				"endColumn": 53,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [158]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "158",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected enum `Option<HWND>`\n found struct `HWND`",
+		"source": "rustc",
+		"startLineNumber": 195,
+		"startColumn": 30,
+		"endLineNumber": 195,
+		"endColumn": 34,
+		"relatedInformation": [
+			{
+				"startLineNumber": 195,
+				"startColumn": 19,
+				"endLineNumber": 195,
+				"endColumn": 29,
+				"message": "arguments to this function are incorrect",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 845,
+				"startColumn": 15,
+				"endLineNumber": 845,
+				"endColumn": 25,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 195,
+				"startColumn": 30,
+				"endLineNumber": 195,
+				"endColumn": 30,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [161]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "161",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 196,
+		"startColumn": 3,
+		"endLineNumber": 196,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 196,
+				"startColumn": 16,
+				"endLineNumber": 196,
+				"endColumn": 25,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 196,
+				"startColumn": 41,
+				"endLineNumber": 196,
+				"endColumn": 81,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 196,
+				"startColumn": 83,
+				"endLineNumber": 196,
+				"endColumn": 92,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 196,
+				"startColumn": 25,
+				"endLineNumber": 196,
+				"endColumn": 25,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 196,
+				"startColumn": 41,
+				"endLineNumber": 196,
+				"endColumn": 41,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 196,
+				"startColumn": 83,
+				"endLineNumber": 196,
+				"endColumn": 83,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [168]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "168",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected enum `Option<HWND>`\n found struct `HWND`",
+		"source": "rustc",
+		"startLineNumber": 198,
+		"startColumn": 29,
+		"endLineNumber": 198,
+		"endColumn": 33,
+		"relatedInformation": [
+			{
+				"startLineNumber": 198,
+				"startColumn": 18,
+				"endLineNumber": 198,
+				"endColumn": 28,
+				"message": "arguments to this function are incorrect",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 845,
+				"startColumn": 15,
+				"endLineNumber": 845,
+				"endColumn": 25,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 198,
+				"startColumn": 29,
+				"endLineNumber": 198,
+				"endColumn": 29,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [171]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "171",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 206,
+		"startColumn": 3,
+		"endLineNumber": 206,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 206,
+				"startColumn": 16,
+				"endLineNumber": 206,
+				"endColumn": 24,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 206,
+				"startColumn": 40,
+				"endLineNumber": 206,
+				"endColumn": 56,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 206,
+				"startColumn": 58,
+				"endLineNumber": 206,
+				"endColumn": 67,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 206,
+				"startColumn": 24,
+				"endLineNumber": 206,
+				"endColumn": 24,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 206,
+				"startColumn": 40,
+				"endLineNumber": 206,
+				"endColumn": 40,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 206,
+				"startColumn": 58,
+				"endLineNumber": 206,
+				"endColumn": 58,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [178]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "178",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected enum `Option<HWND>`\n found struct `HWND`",
+		"source": "rustc",
+		"startLineNumber": 208,
+		"startColumn": 33,
+		"endLineNumber": 208,
+		"endColumn": 37,
+		"relatedInformation": [
+			{
+				"startLineNumber": 208,
+				"startColumn": 22,
+				"endLineNumber": 208,
+				"endColumn": 32,
+				"message": "arguments to this function are incorrect",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 845,
+				"startColumn": 15,
+				"endLineNumber": 845,
+				"endColumn": 25,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 208,
+				"startColumn": 33,
+				"endLineNumber": 208,
+				"endColumn": 33,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [181]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "181",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 209,
+		"startColumn": 3,
+		"endLineNumber": 209,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 209,
+				"startColumn": 16,
+				"endLineNumber": 209,
+				"endColumn": 28,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 209,
+				"startColumn": 42,
+				"endLineNumber": 209,
+				"endColumn": 51,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 209,
+				"startColumn": 53,
+				"endLineNumber": 209,
+				"endColumn": 95,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 209,
+				"startColumn": 28,
+				"endLineNumber": 209,
+				"endColumn": 28,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 209,
+				"startColumn": 42,
+				"endLineNumber": 209,
+				"endColumn": 42,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 209,
+				"startColumn": 53,
+				"endLineNumber": 209,
+				"endColumn": 53,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [7]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "7",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "cannot find value `TBM_SETPOS` in this scope\nnot found in this scope",
+		"source": "rustc",
+		"startLineNumber": 209,
+		"startColumn": 30,
+		"endLineNumber": 209,
+		"endColumn": 40,
+		"relatedInformation": [
+			{
+				"startLineNumber": 5675,
+				"startColumn": 1,
+				"endLineNumber": 5675,
+				"endColumn": 26,
+				"message": "similarly named constant `SBM_SETPOS` defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 209,
+				"startColumn": 30,
+				"endLineNumber": 209,
+				"endColumn": 40,
+				"message": "a constant with a similar name exists: `SBM_SETPOS`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [188]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "188",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected enum `Option<HWND>`\n found struct `HWND`",
+		"source": "rustc",
+		"startLineNumber": 211,
+		"startColumn": 31,
+		"endLineNumber": 211,
+		"endColumn": 35,
+		"relatedInformation": [
+			{
+				"startLineNumber": 211,
+				"startColumn": 20,
+				"endLineNumber": 211,
+				"endColumn": 30,
+				"message": "arguments to this function are incorrect",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 845,
+				"startColumn": 15,
+				"endLineNumber": 845,
+				"endColumn": 25,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 211,
+				"startColumn": 31,
+				"endLineNumber": 211,
+				"endColumn": 31,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [191]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "191",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 212,
+		"startColumn": 3,
+		"endLineNumber": 212,
+		"endColumn": 15,
+		"relatedInformation": [
+			{
+				"startLineNumber": 212,
+				"startColumn": 16,
+				"endLineNumber": 212,
+				"endColumn": 26,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 212,
+				"startColumn": 42,
+				"endLineNumber": 212,
+				"endColumn": 82,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 212,
+				"startColumn": 84,
+				"endLineNumber": 212,
+				"endColumn": 93,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 212,
+				"startColumn": 26,
+				"endLineNumber": 212,
+				"endColumn": 26,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 212,
+				"startColumn": 42,
+				"endLineNumber": 212,
+				"endColumn": 42,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 212,
+				"startColumn": 84,
+				"endLineNumber": 212,
+				"endColumn": 84,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [198]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "198",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected enum `Option<HWND>`\n found struct `HWND`",
+		"source": "rustc",
+		"startLineNumber": 216,
+		"startColumn": 30,
+		"endLineNumber": 216,
+		"endColumn": 34,
+		"relatedInformation": [
+			{
+				"startLineNumber": 216,
+				"startColumn": 19,
+				"endLineNumber": 216,
+				"endColumn": 29,
+				"message": "arguments to this function are incorrect",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 845,
+				"startColumn": 15,
+				"endLineNumber": 845,
+				"endColumn": 25,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 216,
+				"startColumn": 30,
+				"endLineNumber": 216,
+				"endColumn": 30,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [201]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "201",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 217,
+		"startColumn": 17,
+		"endLineNumber": 217,
+		"endColumn": 29,
+		"relatedInformation": [
+			{
+				"startLineNumber": 217,
+				"startColumn": 30,
+				"endLineNumber": 217,
+				"endColumn": 39,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 217,
+				"startColumn": 55,
+				"endLineNumber": 217,
+				"endColumn": 64,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 217,
+				"startColumn": 66,
+				"endLineNumber": 217,
+				"endColumn": 75,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 217,
+				"startColumn": 39,
+				"endLineNumber": 217,
+				"endColumn": 39,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 217,
+				"startColumn": 55,
+				"endLineNumber": 217,
+				"endColumn": 55,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 217,
+				"startColumn": 66,
+				"endLineNumber": 217,
+				"endColumn": 66,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [208]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "208",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected enum `Option<HWND>`\n found struct `HWND`",
+		"source": "rustc",
+		"startLineNumber": 219,
+		"startColumn": 29,
+		"endLineNumber": 219,
+		"endColumn": 33,
+		"relatedInformation": [
+			{
+				"startLineNumber": 219,
+				"startColumn": 18,
+				"endLineNumber": 219,
+				"endColumn": 28,
+				"message": "arguments to this function are incorrect",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 845,
+				"startColumn": 15,
+				"endLineNumber": 845,
+				"endColumn": 25,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 219,
+				"startColumn": 29,
+				"endLineNumber": 219,
+				"endColumn": 29,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [211]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "211",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 220,
+		"startColumn": 18,
+		"endLineNumber": 220,
+		"endColumn": 30,
+		"relatedInformation": [
+			{
+				"startLineNumber": 220,
+				"startColumn": 31,
+				"endLineNumber": 220,
+				"endColumn": 39,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 220,
+				"startColumn": 55,
+				"endLineNumber": 220,
+				"endColumn": 64,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 220,
+				"startColumn": 66,
+				"endLineNumber": 220,
+				"endColumn": 75,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 220,
+				"startColumn": 39,
+				"endLineNumber": 220,
+				"endColumn": 39,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 220,
+				"startColumn": 55,
+				"endLineNumber": 220,
+				"endColumn": 55,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 220,
+				"startColumn": 66,
+				"endLineNumber": 220,
+				"endColumn": 66,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [218]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "218",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected enum `Option<HWND>`\n found struct `HWND`",
+		"source": "rustc",
+		"startLineNumber": 229,
+		"startColumn": 33,
+		"endLineNumber": 229,
+		"endColumn": 37,
+		"relatedInformation": [
+			{
+				"startLineNumber": 229,
+				"startColumn": 22,
+				"endLineNumber": 229,
+				"endColumn": 32,
+				"message": "arguments to this function are incorrect",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 845,
+				"startColumn": 15,
+				"endLineNumber": 845,
+				"endColumn": 25,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 229,
+				"startColumn": 33,
+				"endLineNumber": 229,
+				"endColumn": 33,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [221]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "221",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 230,
+		"startColumn": 19,
+		"endLineNumber": 230,
+		"endColumn": 31,
+		"relatedInformation": [
+			{
+				"startLineNumber": 230,
+				"startColumn": 32,
+				"endLineNumber": 230,
+				"endColumn": 44,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 230,
+				"startColumn": 58,
+				"endLineNumber": 230,
+				"endColumn": 67,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 230,
+				"startColumn": 69,
+				"endLineNumber": 230,
+				"endColumn": 78,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 230,
+				"startColumn": 44,
+				"endLineNumber": 230,
+				"endColumn": 44,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 230,
+				"startColumn": 58,
+				"endLineNumber": 230,
+				"endColumn": 58,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 230,
+				"startColumn": 69,
+				"endLineNumber": 230,
+				"endColumn": 69,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [9]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "9",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "cannot find value `TBM_GETPOS` in this scope\nnot found in this scope",
+		"source": "rustc",
+		"startLineNumber": 230,
+		"startColumn": 46,
+		"endLineNumber": 230,
+		"endColumn": 56,
+		"relatedInformation": [
+			{
+				"startLineNumber": 5671,
+				"startColumn": 1,
+				"endLineNumber": 5671,
+				"endColumn": 26,
+				"message": "similarly named constant `SBM_GETPOS` defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 230,
+				"startColumn": 46,
+				"endLineNumber": 230,
+				"endColumn": 56,
+				"message": "a constant with a similar name exists: `SBM_GETPOS`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [228]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "228",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "mismatched types\nexpected enum `Option<HWND>`\n found struct `HWND`",
+		"source": "rustc",
+		"startLineNumber": 232,
+		"startColumn": 31,
+		"endLineNumber": 232,
+		"endColumn": 35,
+		"relatedInformation": [
+			{
+				"startLineNumber": 232,
+				"startColumn": 20,
+				"endLineNumber": 232,
+				"endColumn": 30,
+				"message": "arguments to this function are incorrect",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 845,
+				"startColumn": 15,
+				"endLineNumber": 845,
+				"endColumn": 25,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 232,
+				"startColumn": 31,
+				"endLineNumber": 232,
+				"endColumn": 31,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [231]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "231",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "arguments to this function are incorrect\nexpected struct `HWND`\n     found enum `Result<HWND, windows_core::Error>`\nexpected enum `Option<WPARAM>`\n found struct `WPARAM`\nexpected enum `Option<LPARAM>`\n found struct `LPARAM`",
+		"source": "rustc",
+		"startLineNumber": 233,
+		"startColumn": 18,
+		"endLineNumber": 233,
+		"endColumn": 30,
+		"relatedInformation": [
+			{
+				"startLineNumber": 233,
+				"startColumn": 31,
+				"endLineNumber": 233,
+				"endColumn": 41,
+				"message": "expected `HWND`, found `Result<HWND, Error>`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 233,
+				"startColumn": 57,
+				"endLineNumber": 233,
+				"endColumn": 66,
+				"message": "expected `Option<WPARAM>`, found `WPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 233,
+				"startColumn": 68,
+				"endLineNumber": 233,
+				"endColumn": 77,
+				"message": "expected `Option<LPARAM>`, found `LPARAM`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 2044,
+				"startColumn": 15,
+				"endLineNumber": 2044,
+				"endColumn": 27,
+				"message": "function defined here",
+				"resource": "/c:/Users/abya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-0.62.2/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs"
+			},
+			{
+				"startLineNumber": 233,
+				"startColumn": 41,
+				"endLineNumber": 233,
+				"endColumn": 41,
+				"message": "consider using `Result::expect` to unwrap the `Result<windows::Win32::Foundation::HWND, windows_core::Error>` value, panicking if the value is a `Result::Err`: `.expect(\"REASON\")`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 233,
+				"startColumn": 57,
+				"endLineNumber": 233,
+				"endColumn": 57,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			},
+			{
+				"startLineNumber": 233,
+				"startColumn": 68,
+				"endLineNumber": 233,
+				"endColumn": 68,
+				"message": "try wrapping the expression in `Some`: `Some(`, `)`",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [12]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "12",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "module `lifecycle` is private\nprivate module",
+		"source": "rustc",
+		"startLineNumber": 242,
+		"startColumn": 21,
+		"endLineNumber": 242,
+		"endColumn": 30,
+		"relatedInformation": [
+			{
+				"startLineNumber": 41,
+				"startColumn": 1,
+				"endLineNumber": 41,
+				"endColumn": 15,
+				"message": "the module `lifecycle` is defined here",
+				"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/spotlight/mod.rs"
+			}
+		],
+		"origin": "extHost1"
+	},
+	{
+		"resource": "/c:/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs",
+		"owner": "rustc",
+		"code": {
+			"value": "Click for full compiler diagnostic",
+			"target": {
+				"$mid": 1,
+				"path": "/diagnostic message [11]",
+				"scheme": "rust-analyzer-diagnostics-view",
+				"query": "11",
+				"fragment": "file:///c%3A/Users/abya/rust/Nexora-Desktop/crates/app/src/search_settings.rs"
+			}
+		},
+		"severity": 8,
+		"message": "cannot find function `reload_hotkeys` in `crate::spotlight::lifecycle`\nnot found in `crate::spotlight::lifecycle`",
+		"source": "rustc",
+		"startLineNumber": 242,
+		"startColumn": 32,
+		"endLineNumber": 242,
+		"endColumn": 46,
+		"origin": "extHost1"
+	}
+]

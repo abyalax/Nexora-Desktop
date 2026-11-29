@@ -181,10 +181,21 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> 
       crate::agent::WM_AGENT_OPEN => {
         match wp.0 {
           1 => crate::settings_win::open_agent((lp.0 > 0).then_some(lp.0 as u8)),
-          2 => crate::spotlight::toggle(),
+          2 => crate::search_client::toggle(),
           3 => crate::launchpad::toggle(),
           4 => crate::controlcenter::toggle(0),
           _ => {}
+        }
+        LRESULT(0)
+      }
+      crate::search_client::WM_MAIN_ACTION => {
+        // Quick Search (nexora-search.exe) asks for what only this process owns.
+        use nexora_core::launchpad::quick_ipc::MainAction;
+        match MainAction::from_code(wp.0) {
+          Some(MainAction::Mission) => crate::mission::toggle(),
+          Some(MainAction::ToggleDark) => crate::prefs::toggle_dark(),
+          Some(MainAction::ToggleStage) => crate::prefs::update(|s| s.stage = !s.stage),
+          None => {}
         }
         LRESULT(0)
       }

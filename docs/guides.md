@@ -39,7 +39,7 @@ Administrator privileges are not required. nexora is installed for the current W
 
 Download `nexora-<version>-win-x64.zip`, extract it to any folder, and run `nexora.exe`.
 
-**Keep `nexora.exe` and `nexora-guard.exe` in the same folder.**
+**Keep `nexora.exe`, `nexora-guard.exe` and `nexora-search.exe` in the same folder.**
 
 > nexora binaries are currently unsigned. Windows SmartScreen may display the "Windows protected your PC" warning.
 >

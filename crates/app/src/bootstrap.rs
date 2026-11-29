@@ -8,7 +8,7 @@ use crate::application::Application;
 use crate::startup::{args::Args, demo, recovery, single_instance};
 use crate::{
   controlcenter, dock, dynamic_island, fx, hotcorners, hud, launchpad, lifecycle, macshortcuts, mainwin, menubar,
-  mission, paths, prefs, services, settings_win, spotlight, stage, switcher, topmost, widgets,
+  mission, paths, prefs, search_client, services, settings_win, stage, switcher, topmost, widgets,
 };
 use nexora_core::settings::Settings;
 use nexora_core::shared::features::{self, Outcome, Startup};
@@ -166,7 +166,8 @@ fn start_desktop_features(host: &Host, args: &Args) {
   recovery::restore_cursors();
   report("macshortcuts", macshortcuts::init);
   report("clipboard", nexora_platform::clipboard::init);
-  report("spotlight", || spotlight::init(&host.compositor));
+  // Quick Search is its own process (ADR-0011); the feature tag stays "spotlight" for REC-02.
+  report("spotlight", search_client::ensure_running);
   report("stage", || stage::init(&host.compositor));
   report("controlcenter", || controlcenter::init(&host.compositor));
   report("switcher", || switcher::init(&host.compositor));

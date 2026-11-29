@@ -1,6 +1,7 @@
 use crate::popup::Popup;
 use crate::{motion, paths, prefs};
 use nexora_core::appcat::{self, Cat};
+use nexora_core::launchpad::quick_ipc::Command;
 use nexora_core::search;
 use nexora_core::spotlight::{self as model, ACTIONS, Mode};
 use nexora_core::symbols::{self, Sym};
@@ -44,7 +45,7 @@ mod rows_data;
 
 pub use self::actions::{clip_time, ctrl_down, perform};
 pub use self::helpers::{action_glyph, action_title, hit, quick_file, recolor, spring, union, url_encode};
-pub use self::lifecycle::{close, finish_closing, init, toggle, toggle_mode};
+pub use self::lifecycle::{close, finish_closing, init, init_tray, run_command, shutdown, toggle, toggle_mode};
 pub use self::procs::{ctl_proc, spot_proc};
 
 const WM_APPS: u32 = WM_APP + 80;

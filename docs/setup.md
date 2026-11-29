@@ -69,6 +69,7 @@ The binaries will be in `target\debug\`:
 
 - `nexora.exe` - Main application
 - `nexora-guard.exe` - Watchdog process
+- `nexora-search.exe` - Quick Search (own process, started by `nexora.exe`)
 
 ### Release Build
 
@@ -82,6 +83,7 @@ The binaries will be in `target\release\`:
 
 - `nexora.exe` - Main application (stripped, optimized)
 - `nexora-guard.exe` - Watchdog process
+- `nexora-search.exe` - Quick Search (own process, started by `nexora.exe`)
 
 ### Run the Application
 

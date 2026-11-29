@@ -838,3 +838,14 @@ English labels that were missing), QA files in `docs/qa/` (see `docs/qa/README.m
 
 Naming: tests are named after the behavior (`reorder_is_noop_when_locked`), not the function. Every pure function added in
 a slice gets a test in the same commit.
+
+## M9 — Quick Search as a standalone app (ADR-0011)
+
+- [x] **QS-1** core: `launchpad/quick_ipc.rs` (`Command`, `MainAction`, `parse_args`, `spawn_args`), 7 tests (Linux).
+- [x] **QS-2** `nexora-search` second bin (`search_main.rs`) with its own instance mutex, `--parent` watcher, log file.
+- [x] **QS-3** `search_client.rs`: main app finds, starts and messages Quick Search; menu bar icon, App Grid and the
+  boot step use it. `spotlight/` is no longer compiled into `nexora.exe`.
+- [x] **QS-4** `prefs::reload()` on each open; `mission`, `dark`, `stage` go back to `nexora.exe` (`WM_MAIN_ACTION`).
+- [x] **QS-5** installer, release script, README, `docs/setup.md`, `docs/guides.md` list `nexora-search.exe`.
+- [ ] **QS-6** Windows build (`cargo check --workspace`, clippy) and `docs/qa/quick-search-standalone.md`
+  (code written without a Windows build; see `windows_dependency.md` §10).

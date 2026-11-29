@@ -42,6 +42,38 @@ pub fn get() -> Settings {
   *g.get_or_insert_with(Settings::default)
 }
 
+/// Re-reads `settings.cfg`. Quick Search runs in its own process, so what the Settings window saved in `nexora.exe` only
+/// reaches it through the file. Listeners are told only when something changed. Unsaved live-preview values win.
+pub fn reload() {
+  if DIRTY.load(std::sync::atomic::Ordering::Relaxed) {
+    return;
+  }
+  let Ok(text) = std::fs::read_to_string(file()) else {
+    return;
+  };
+  let fresh = Settings::parse(&text);
+  let changed = {
+    let mut g = CUR.lock().unwrap();
+    let changed = *g != Some(fresh);
+    *g = Some(fresh);
+    changed
+  };
+  if changed {
+    broadcast();
+  }
+}
+
+/// Flips light/dark (Quick Search action "dark", run by `nexora.exe`).
+pub fn toggle_dark() {
+  update(|s| {
+    s.theme = if s.theme == nexora_core::settings::Theme::Dark {
+      nexora_core::settings::Theme::Light
+    } else {
+      nexora_core::settings::Theme::Dark
+    }
+  });
+}
+
 pub fn lists() -> Arc<ProgramLists> {
   let mut g = LISTS.lock().unwrap();
   g.get_or_insert_with(|| Arc::new(ProgramLists::default())).clone()
@@ -215,6 +247,26 @@ pub fn round(role: Role) -> f32 {
 
 pub fn glass(size: (f32, f32), radius: f32, role: Role) -> GlassParams {
   apply(GlassParams::dark(size, radius), &look(role))
+}
+
+pub fn search_glass(size: (f32, f32), radius: f32) -> GlassParams {
+  let s = get();
+  let transparency = s.extra.search_transparency as f32 / 100.0;
+  let mut params = GlassParams::dark(size, radius);
+  params.tint.A = ((1.0 - transparency) * 255.0).round() as u8;
+  params
+}
+
+pub fn search_anim_multiplier() -> f32 {
+  let s = get();
+  match s.extra.search_anim_speed {
+    0 => 0.5,
+    1 => 0.75,
+    2 => 1.0,
+    3 => 1.25,
+    4 => 1.5,
+    _ => 1.0,
+  }
 }
 
 pub fn tr(src: &'static str) -> &'static str {
