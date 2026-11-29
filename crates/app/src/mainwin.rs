@@ -95,9 +95,15 @@ fn remove_tray(hwnd: HWND) {
 
 pub static TAKEOVER_ALLOWED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
+/// Start method applied last (`u8::MAX` = never), so unrelated settings changes do not touch the registry or schtasks.
+static APPLIED_START_METHOD: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(u8::MAX);
+
 pub fn apply_autostart() {
   use nexora_platform::startup;
   let method = crate::prefs::get().extra.start_method.min(2);
+  if APPLIED_START_METHOD.swap(method, Ordering::Relaxed) == method {
+    return;
+  }
   let Ok(exe) = std::env::current_exe() else {
     return;
   };

@@ -1,4 +1,5 @@
 // Shared modules (`prefs`, `popup`, `motion`) are compiled whole; Quick Search uses only part of each.
+#![windows_subsystem = "windows"]
 #![allow(dead_code)]
 //! `nexora-search.exe`: Quick Search as its own process (ADR-0011).
 //!
@@ -86,12 +87,6 @@ fn main() {
     return;
   }
   log::line("start", &format!("quick search, parent={:?}", args.parent));
-
-  println!("Nexora Quick Search berjalan...");
-  println!("Tray icon muncul di system tray (sebelah jam)");
-  println!("Tekan Alt+Space untuk buka search window");
-  println!("Klik tray icon untuk settings info");
-  println!("Tekan Ctrl+C di terminal ini untuk quit");
 
   unsafe {
     let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);

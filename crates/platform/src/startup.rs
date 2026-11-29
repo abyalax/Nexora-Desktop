@@ -87,7 +87,11 @@ pub fn set_scheduled_task(enabled: bool, exe: &Path) -> Result<(), String> {
 }
 
 fn set_scheduled_task_named(enabled: bool, exe: &Path, task_name: &str) -> Result<(), String> {
+  use std::os::windows::process::CommandExt;
+  // CREATE_NO_WINDOW: schtasks.exe is a console program; without this flag a terminal flashes for every call.
+  const CREATE_NO_WINDOW: u32 = 0x0800_0000;
   let mut command = std::process::Command::new("schtasks.exe");
+  command.creation_flags(CREATE_NO_WINDOW);
   if enabled {
     let exe = exe
       .canonicalize()
