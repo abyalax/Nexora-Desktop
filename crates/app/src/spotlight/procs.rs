@@ -57,9 +57,7 @@ pub unsafe extern "system" fn ctl_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPA
         clipboard::set_enabled(prefs::get().clipboard_history);
         LRESULT(0)
       }
-      m if m == crate::search_tray::WM_TRAY => {
-        crate::search_tray::handle_tray_message(hwnd, lp)
-      }
+      m if m == crate::search_tray::WM_TRAY => crate::search_tray::handle_tray_message(hwnd, lp),
       _ => DefWindowProcW(hwnd, msg, wp, lp),
     }
   }

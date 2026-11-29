@@ -7,7 +7,7 @@ default-run = "nexora"
 license = "PolyForm-Noncommercial-1.0.0"
 
 [features]
-agent-debug = []
+agent-debug = ["dep:serde_json"]
 
 [[bin]]
 name = "nexora"
@@ -21,7 +21,7 @@ path = "src/search_main.rs"
 nexora-core.workspace = true
 nexora-platform.workspace = true
 nexora-ui.workspace = true
-serde_json.workspace = true
+serde_json = { workspace = true, optional = true }
 windows-core.workspace = true
 windows-numerics.workspace = true
 

@@ -23,9 +23,7 @@ use nexora_ui::glass::Tier;
 use std::cell::RefCell;
 use std::collections::HashMap;
 use windows::UI::Color;
-use windows::UI::Composition::{
-  CompositionDrawingSurface, Compositor, ContainerVisual, SpriteVisual,
-};
+use windows::UI::Composition::{CompositionDrawingSurface, Compositor, ContainerVisual, SpriteVisual};
 use windows::Win32::Foundation::{HINSTANCE, HWND, LPARAM, LRESULT, WPARAM};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::HiDpi::GetDpiForWindow;

@@ -1,4 +1,6 @@
 #![windows_subsystem = "windows"]
+// Shared modules (`prefs`, `paths`) are compiled whole; items used only by nexora-search.exe are dead here.
+#![allow(dead_code)]
 
 #[cfg(all(feature = "agent-debug", debug_assertions))]
 mod agent;
